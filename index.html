@@ -52,9 +52,6 @@ html, body { margin: 0; min-height: 100%; background: #f7f9fb; }
 .kpi.fact b { font-size: 22px; }
 .kpi > span:first-child { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
 .kpi > span:last-child { font-size: 12px; color: var(--text-tertiary); }
-button.kpi:hover { background: var(--neutral-50); }
-.kpi.on { box-shadow: inset 0 0 0 2px var(--color-primary); }
-.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .dot { width: 8px; height: 8px; border-radius: 999px; flex: none; }
 .dot.good { background: var(--color-success); } .dot.warn { background: var(--color-warning); } .dot.bad { background: var(--color-error); } .dot.none { background: var(--neutral-500); }
 
@@ -85,10 +82,11 @@ button.kpi:hover { background: var(--neutral-50); }
 .ctl:focus { box-shadow: var(--ring-focus); }
 select.ctl { appearance: none; padding-right: 32px; background-image: linear-gradient(45deg, transparent 50%, #616161 50%), linear-gradient(-45deg, transparent 50%, #616161 50%); background-size: 5px 5px; background-position: right 17px center, right 12px center; background-repeat: no-repeat; text-overflow: ellipsis; }
 .filters .ctl { max-width: 158px; }
+.filters .wide .ctl { max-width: 180px; }
 
 .scroll { overflow-x: auto; }
 .t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
-.kpis.flex { display: flex; flex-wrap: wrap; } .kpis.flex .kpi { flex: 1 1 auto; white-space: nowrap; }
+.kpis.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .t th { text-align: left; font-size: 12px; font-weight: 500; color: var(--text-secondary); background: var(--background-tertiary); padding: 9px 9px; vertical-align: bottom; line-height: 1.35; }
 .t td { padding: 11px 9px; border-top: 1px solid var(--border-default); vertical-align: top; white-space: nowrap; background: #fff; }
 .t th:first-child, .t td:first-child { position: sticky; left: 0; z-index: 1; padding-left: 20px; box-shadow: 1px 0 0 var(--border-default); }
@@ -120,6 +118,47 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
 .trio b { display: block; font: 700 26px/1.3 var(--font-display); }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .facts b { display: block; font-size: 16px; }
+
+/* Client Detail */
+.cv { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cv .two { gap: 16px; }
+.cv h2 { font-size: 16px; }
+.cv dt { font-size: 12px; color: var(--text-tertiary); }
+.cv-head { display: flex; flex-direction: column; gap: 8px; padding-bottom: 4px; }
+.cv .cv-back { width: fit-content; font-size: 13px; font-weight: 500; color: var(--blue-700); }
+.cv-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
+.cv-actions { gap: 8px; }
+.cv-actions .ctl { width: auto; }
+.cv-meta { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 13px; }
+.cv-meta > div { display: flex; gap: 6px; }
+.cv .cv-meta dt { font-size: 13px; }
+.cv-card { display: flex; flex-direction: column; gap: 14px; padding: 16px 20px 18px; }
+.cv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; min-height: 37px; }
+.cv-top .row { gap: 10px; }
+.cv-edge { margin: 0 -16px; }
+.cv-perf { padding: 10px 20px 0; }
+.cv .trio { align-items: end; gap: 12px 16px; }
+.cv .trio dd { font: 700 24px/1.3 var(--font-display); }
+.cv .trio.sm { border-top: 1px solid var(--border-default); padding-top: 12px; margin-top: auto; }
+.cv .trio.sm dd { display: flex; align-items: center; gap: 4px; font: 600 14px/1.5 var(--font-body); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .cv .trio:not(.sm) dd { font-size: 20px; } }
+.cv-visual { min-height: 46px; display: flex; flex-direction: column; justify-content: flex-end; }
+.cv-line { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+.cv-visual .bar.big { margin: 6px 0 8px; }
+.cv .scale { padding: 22px 0 20px; }
+.cv .pin { font-weight: 600; }
+.cv-note { font-size: 13px; color: var(--text-tertiary); }
+.cv-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 16px; }
+.app .cv-strip { padding: 4px 20px 14px; }
+.cv-strip dd { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cv .feed li { padding: 12px 0; }
+.cv .feed li:first-child { padding-top: 0; }
+.cv .cv-entries li { grid-template-columns: minmax(0, 1fr); }
+.tipper { position: relative; display: inline-flex; }
+.tipper button { border: 0; background: none; padding: 4px; margin: -4px 0; border-radius: 999px; line-height: 0; color: var(--text-tertiary); }
+.tipper button:hover { color: var(--text-primary); }
+.tiptext { display: none; position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: 250px; padding: 8px 12px; border-radius: 8px; background: var(--neutral-800); color: #fff; font: 400 12px/1.5 var(--font-body); white-space: normal; }
+.tipper button:hover + .tiptext, .tipper button:focus + .tiptext { display: block; }
 
 .scale { padding: 26px 0 22px; position: relative; }
 .zones { display: flex; gap: 2px; height: 12px; }
@@ -154,8 +193,8 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
 .err { color: var(--color-error); font-weight: 600; font-size: 13px; }
 .toast { position: fixed; z-index: 30; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--neutral-800); color: #fff; border-radius: 12px; padding: 12px 20px; font-weight: 500; width: max-content; max-width: 90vw; }
 
-@media (max-width: 1390px) { .kpis.flex { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
 @media (max-width: 1080px) {
+  .kpis.five { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .two { grid-template-columns: minmax(0, 1fr); }
   .alert { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .alert.heads { display: none; }
@@ -168,9 +207,9 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
   .open .nav { display: flex; }
   .nav-item { min-height: 44px; }
   .main { padding: 20px 16px 40px; }
-  .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .t th:first-child, .t td:first-child { min-width: 130px; padding-left: 16px; }
 }
+@media (max-width: 820px) { .app .cv-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .alert { grid-template-columns: minmax(0, 1fr); }
   .trio b { font-size: 20px; }
@@ -214,16 +253,16 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
   <div class="grow"><h1>{{ title }}</h1><p class="muted">{{ subtitle }}</p></div>
   <div class="row"><span class="muted small">Demo data through Dec 20, 2026</span>
   <sc-if value="{{ is.integrations }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="primary" size="sm" on-click="{{ addManual }}">Add Manual Data</x-import></sc-if>
-  <sc-if value="{{ is.updates }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="primary" size="sm" on-click="{{ addUpdate }}">Add Update</x-import></sc-if>
-  <sc-if value="{{ is.dashboard }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="primary" size="sm" on-click="{{ addUpdate }}">Add Update</x-import></sc-if></div>
+  <sc-if value="{{ is.updates }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="primary" size="sm" on-click="{{ addUpdate }}">Add Update</x-import></sc-if></div>
 </header>
 </sc-if>
 
 <sc-if value="{{ is.dashboard }}" hint-placeholder-val="{{ false }}">
-<section class="kpis flex" aria-label="Account summary"><sc-for list="{{ cards }}" as="k" hint-placeholder-count="4"><button type="button" class="kpi {{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}"><span><sc-if value="{{ k.tone }}" hint-placeholder-val="{{ false }}"><i class="dot {{ k.tone }}"></i></sc-if>{{ k.label }}</span><b>{{ k.value }}</b><span>{{ k.sub }}</span></button></sc-for></section>
+<section class="kpis five" aria-label="Account summary"><sc-for list="{{ cards }}" as="k" hint-placeholder-count="4"><div class="kpi"><span><sc-if value="{{ k.tone }}" hint-placeholder-val="{{ false }}"><i class="dot {{ k.tone }}"></i></sc-if>{{ k.label }}</span><b>{{ k.value }}</b><span>{{ k.sub }}</span></div></sc-for></section>
 <section class="card flush">
-  <div class="card-head"><h2>{{ alertCount }} Accounts to Review</h2><span class="muted small">Most urgent first</span></div>
-  <div class="alert heads"><span>Account</span><span>Why It Needs Attention</span><span>What We Are Doing About It</span><span></span></div>
+  <div class="card-head"><h2>{{ alertTitle }}</h2><div class="row"><span class="muted small">{{ alertNote }}</span><sc-if value="{{ moreAlerts }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ seeMore }}">See More</x-import></sc-if></div></div>
+  <sc-if value="{{ noAlerts }}" hint-placeholder-val="{{ false }}"><p class="empty">Every account is healthy. Nothing needs review right now.</p></sc-if>
+  <sc-if value="{{ hasAlerts }}" hint-placeholder-val="{{ false }}"><div class="alert heads"><span>Account</span><span>Why It Needs Attention</span><span>What We Are Doing About It</span><span></span></div></sc-if>
   <ul><sc-for list="{{ alerts }}" as="a" hint-placeholder-count="4"><li class="alert">
     <div><button type="button" class="lnk" onClick="{{ a.open }}">{{ a.name }}</button><span class="bdg {{ a.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ a.badge.d }}"></path></svg>{{ a.badge.label }}</span></div>
     <div><sc-for list="{{ a.reasons }}" as="x" hint-placeholder-count="4"><span class="why">{{ x }}</span></sc-for></div>
@@ -231,14 +270,13 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
     <div><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ a.add }}">Add Update</x-import></div>
   </li></sc-for></ul>
 </section>
-<section class="row"><h3>Demo Scenarios</h3><div class="scen"><sc-for list="{{ scenarios }}" as="x" hint-placeholder-count="4"><button type="button" title="{{ x.name }}" onClick="{{ x.open }}"><b>{{ x.letter }}</b>{{ x.label }}</button></sc-for></div></section>
 </sc-if>
 
 <sc-if value="{{ is.benchmarks }}" hint-placeholder-val="{{ false }}">
 <section class="three"><sc-for list="{{ examples }}" as="x" hint-placeholder-count="4"><article class="card stack">
   <div><div class="row between"><h2>{{ x.title }}</h2><span class="muted small">{{ x.dir }}</span></div></div>
   <div><div class="scale" role="img" aria-label="{{ x.alt }}"><div class="zones"><i class="{{ x.t1 }}" style="width: {{ x.z1 }}%"></i><i class="warn" style="width: {{ x.z2 }}%"></i><i class="{{ x.t3 }}" style="width: {{ x.z3 }}%"></i></div><sc-if value="{{ x.has }}" hint-placeholder-val="{{ false }}"><span class="pin" style="left: {{ x.x }}%">{{ x.actual }}</span></sc-if><span class="lim l" style="right: {{ x.aRight }}%">{{ x.aLabel }}</span><span class="lim r" style="left: {{ x.bLeft }}%">{{ x.bLabel }}</span></div></div>
-  <div class="rules"><span class="row" style="gap: 6px"><i class="dot good"></i><b style="font-weight: 600">Green</b></span><span>{{ x.green }}</span><span class="row" style="gap: 6px"><i class="dot warn"></i><b style="font-weight: 600">Yellow</b></span><span>{{ x.yellow }}</span><span class="row" style="gap: 6px"><i class="dot bad"></i><b style="font-weight: 600">Red</b></span><span>{{ x.red }}</span></div>
+  <div class="rules"><span class="row" style="gap: 6px"><i class="dot good"></i><b style="font-weight: 600">Goal Met</b></span><span>{{ x.green }}</span><span class="row" style="gap: 6px"><i class="dot warn"></i><b style="font-weight: 600">Short of Goal</b></span><span>{{ x.yellow }}</span><span class="row" style="gap: 6px"><i class="dot bad"></i><b style="font-weight: 600">Underperforming</b></span><span>{{ x.red }}</span></div>
 </article></sc-for></section>
 <section class="card"><details><summary>How goals and benchmarks are set</summary><div class="stack" style="padding-top: 12px; max-width: 720px">
   <p>The historical benchmark is the average of the primary KPI over the last 6 or 12 full months.</p>
@@ -279,15 +317,15 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
 <sc-if value="{{ showBar }}" hint-placeholder-val="{{ false }}">
 <section class="filters" aria-label="Filters">
   <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}"><div class="fld">Search<x-import component-from-global-scope="BlintoDesignSystem_2e95b3.SearchInput" placeholder="{{ searchLabel }}" aria-label="{{ searchLabel }}" value="{{ q }}" on-change="{{ setQ }}" width="{{ 190 }}"></x-import></div></sc-if>
-  <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><label class="fld">{{ f.label }}<select class="ctl" value="{{ f.value }}" onChange="{{ f.set }}" aria-label="{{ f.label }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label></sc-for>
+  <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><label class="fld {{ f.cls }}">{{ f.label }}<select class="ctl" value="{{ f.value }}" onChange="{{ f.set }}" aria-label="{{ f.label }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label></sc-for>
   <sc-if value="{{ showPeriod }}" hint-placeholder-val="{{ false }}"><label class="fld">Reporting Period<select class="ctl" value="{{ period.value }}" onChange="{{ period.set }}" aria-label="Reporting period"><sc-for list="{{ period.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label></sc-if>
-  <sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="ghost" size="sm" on-click="{{ clear }}">Clear Filters</x-import></sc-if>
+  <sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><div class="cv-edge"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="ghost" size="sm" on-click="{{ clear }}">Clear Filters</x-import></div></sc-if>
 </section>
 </sc-if>
 
 <sc-if value="{{ showTable }}" hint-placeholder-val="{{ false }}">
 <section class="card flush" aria-live="polite">
-  <div class="card-head"><h2>{{ tbl.caption }}</h2><span class="muted small">{{ count }}</span></div>
+  <div class="card-head"><h2>{{ tbl.caption }}</h2><div class="row"><span class="muted small">{{ count }}</span><sc-if value="{{ is.dashboard }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ seeAll }}">See All Clients</x-import></sc-if></div></div>
   <div class="scroll"><table class="t" aria-label="{{ tbl.caption }}">
 <thead><tr><sc-for list="{{ tbl.cols }}" as="col" hint-placeholder-count="8"><th scope="col" class="{{ col.cls }}" title="{{ col.tip }}">{{ col.t }}</th></sc-for></tr></thead>
 <tbody><sc-for list="{{ tbl.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ r.head.badge.d }}"></path></svg>{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#e3e8ee"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0066ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0066ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ r.head.fn }}">{{ r.head.act }}</x-import></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.badge.d }}"></path></svg>{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#e3e8ee"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0066ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0066ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ c.fn }}">{{ c.act }}</x-import></sc-if></td></sc-for></tr></sc-for></tbody>
@@ -295,6 +333,9 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
   <sc-if value="{{ note }}" hint-placeholder-val="{{ false }}"><p class="note">{{ note }}</p></sc-if>
   <sc-if value="{{ is.integrations }}" hint-placeholder-val="{{ false }}"><p class="note">Windsor.ai is the proposed primary advertising data integration layer. Metric availability is subject to Windsor.ai platform support and account configuration.</p></sc-if>
 </section>
+</sc-if>
+<sc-if value="{{ is.dashboard }}" hint-placeholder-val="{{ false }}">
+<section class="row"><h3>Demo Scenarios</h3><div class="scen"><sc-for list="{{ scenarios }}" as="x" hint-placeholder-count="4"><button type="button" title="{{ x.name }}" onClick="{{ x.open }}"><b>{{ x.letter }}</b>{{ x.label }}</button></sc-for></div></section>
 </sc-if>
 
 <sc-if value="{{ is.integrations }}" hint-placeholder-val="{{ false }}">
@@ -308,41 +349,41 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
 </sc-if>
 
 <sc-if value="{{ is.client }}" hint-placeholder-val="{{ false }}">
-<header class="stack">
-  <button type="button" class="lnk" style="width: fit-content" onClick="{{ c.back }}">Back to Account Health</button>
-  <div class="row between"><div class="grow"><div class="row"><h1>{{ c.name }}</h1><span class="bdg {{ c.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.badge.d }}"></path></svg>{{ c.badge.label }}</span></div><sc-for list="{{ c.reasons }}" as="x" hint-placeholder-count="4"><p class="why">{{ x }}</p></sc-for></div>
-  <div class="row" style="align-items: flex-end"><label class="fld">Reporting Period<select class="ctl" value="{{ period.value }}" onChange="{{ period.set }}" aria-label="Reporting period"><sc-for list="{{ period.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ c.editGoal }}">Edit Goal</x-import><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="primary" size="sm" on-click="{{ c.add }}">Add Update</x-import></div></div>
-  <div class="facts muted"><span>Platforms: {{ c.platforms }}</span><span>Last data refresh: {{ c.refresh }}</span><span>Industry: {{ c.industry }}</span><span>Lead: {{ c.lead }}</span></div>
+<div class="cv">
+<header class="cv-head">
+  <button type="button" class="lnk cv-back" onClick="{{ c.back }}">Back to Account Health</button>
+  <div class="cv-title"><div class="row"><h1>{{ c.name }}</h1><span class="bdg {{ c.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.badge.d }}"></path></svg>{{ c.badge.label }}</span></div>
+  <div class="row cv-actions"><select class="ctl" value="{{ period.value }}" onChange="{{ period.set }}" aria-label="Reporting period"><sc-for list="{{ period.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ c.settings }}">Client Settings</x-import><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="primary" size="sm" on-click="{{ c.add }}">Add Update</x-import></div></div>
+  <sc-if value="{{ c.showReasons }}" hint-placeholder-val="{{ false }}"><div><sc-for list="{{ c.reasons }}" as="x" hint-placeholder-count="4"><p class="why">{{ x }}</p></sc-for></div></sc-if>
+  <dl class="cv-meta"><div><dt>Platforms</dt><dd>{{ c.platforms }}</dd></div><div><dt>Refreshed</dt><dd>{{ c.refresh }}</dd></div><div><dt>Lead</dt><dd>{{ c.lead }}</dd></div></dl>
 </header>
-<sc-if value="{{ c.dataIssue }}" hint-placeholder-val="{{ false }}"><div class="callout"><span class="grow"><b>Performance is on hold.</b> Data is only complete through Dec 16, so this account cannot be judged reliably until its sources sync.</span><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ c.retry }}">Retry Sync</x-import></div></sc-if>
-<section class="kpis four" aria-label="Client summary"><sc-for list="{{ c.cards }}" as="k" hint-placeholder-count="5"><div class="kpi fact"><span>{{ k.label }}</span><b>{{ k.value }}</b><span>{{ k.sub }}</span></div></sc-for></section>
+<sc-if value="{{ c.dataIssue }}" hint-placeholder-val="{{ false }}"><div class="callout"><span class="grow"><b>Performance on hold.</b> Data is complete through Dec 16 only.</span><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ c.retry }}">Retry Sync</x-import></div></sc-if>
 <div class="two">
-<section class="card stack">
-  <div class="row between"><h2>Budget Performance</h2><span class="bdg {{ c.pace.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.pace.d }}"></path></svg>{{ c.pace.label }}</span></div>
-  <div><div class="row between"><span>{{ c.usedText }} of budget used</span><span class="muted small">Tick marks today, {{ c.mark }}% of the month</span></div>
-  <span class="bar big"><i class="{{ c.pace.tone }}" style="width: {{ c.used }}%"></i><u style="left: {{ c.mark }}%"></u></span></div>
-  <div><div class="row between"><span>{{ c.projText }}</span><span class="muted small">Tick marks 100% of budget</span></div>
-  <span class="bar big"><i class="{{ c.pace.tone }}" style="width: {{ c.proj }}%"></i><u style="left: {{ c.full }}%"></u></span></div>
-  <dl class="dl"><sc-for list="{{ c.budget }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl>
+<section class="card cv-card">
+  <div class="cv-top"><div class="row"><h2>Budget Performance</h2><span class="bdg {{ c.pace.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.pace.d }}"></path></svg>{{ c.pace.label }}</span></div><span class="muted small">December 2026</span></div>
+  <dl class="trio"><sc-for list="{{ c.budgetTop }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl>
+  <div class="cv-visual"><div class="cv-line"><span>{{ c.usedText }} used</span><span>{{ c.dayText }}</span></div><span class="bar big"><i class="{{ c.pace.tone }}" style="width: {{ c.used }}%"></i><u style="left: {{ c.mark }}%"></u></span></div>
+  <dl class="trio sm"><sc-for list="{{ c.budgetMore }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl>
 </section>
-<section class="card stack">
-  <div class="row between"><h2>Goal &amp; Benchmark: {{ c.kpi }}</h2><span class="bdg {{ c.perf.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.perf.d }}"></path></svg>{{ c.perf.label }}</span></div>
-  <div class="trio"><sc-for list="{{ c.goal }}" as="k" hint-placeholder-count="4"><div><span class="muted">{{ k.label }}</span><b>{{ k.value }}</b><span class="muted small">{{ k.sub }}</span></div></sc-for></div>
-  <div class="scale" role="img" aria-label="{{ c.scale.alt }}"><div class="zones"><i class="{{ c.scale.t1 }}" style="width: {{ c.scale.z1 }}%"></i><i class="warn" style="width: {{ c.scale.z2 }}%"></i><i class="{{ c.scale.t3 }}" style="width: {{ c.scale.z3 }}%"></i></div><sc-if value="{{ c.scale.has }}" hint-placeholder-val="{{ false }}"><span class="pin" style="left: {{ c.scale.x }}%">{{ c.scale.actual }}</span></sc-if><span class="lim l" style="right: {{ c.scale.aRight }}%">{{ c.scale.aLabel }}</span><span class="lim r" style="left: {{ c.scale.bLeft }}%">{{ c.scale.bLabel }}</span></div>
-  <p><b style="font-weight: 600">{{ c.meaning }}</b></p>
-  <dl class="dl"><sc-for list="{{ c.versus }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl>
-  <div class="rules"><span class="row" style="gap: 6px"><i class="dot good"></i><b style="font-weight: 600">Green</b></span><span>{{ c.rule.green }}</span><span class="row" style="gap: 6px"><i class="dot warn"></i><b style="font-weight: 600">Yellow</b></span><span>{{ c.rule.yellow }}</span><span class="row" style="gap: 6px"><i class="dot bad"></i><b style="font-weight: 600">Red</b></span><span>{{ c.rule.red }}</span></div>
-  <sc-if value="{{ c.internal }}" hint-placeholder-val="{{ false }}"><p class="info">{{ c.internalText }}</p></sc-if>
+<section class="card cv-card">
+  <div class="cv-top"><div class="row"><h2>Goal &amp; Benchmark</h2><span class="bdg {{ c.perf.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.perf.d }}"></path></svg>{{ c.perf.label }}</span></div><div class="cv-edge"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="ghost" size="sm" on-click="{{ c.editGoal }}">Edit Goal</x-import></div></div>
+  <dl class="trio"><sc-for list="{{ c.goal }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl>
+  <div class="cv-visual"><div class="scale" role="img" aria-label="{{ c.scale.alt }}"><div class="zones"><i class="{{ c.scale.t1 }}" style="width: {{ c.scale.z1 }}%"></i><i class="warn" style="width: {{ c.scale.z2 }}%"></i><i class="{{ c.scale.t3 }}" style="width: {{ c.scale.z3 }}%"></i></div><sc-if value="{{ c.scale.has }}" hint-placeholder-val="{{ false }}"><span class="pin" style="left: {{ c.scale.x }}%">Actual</span></sc-if><span class="lim l" style="right: {{ c.scale.aRight }}%">{{ c.scale.aName }}</span><span class="lim r" style="left: {{ c.scale.bLeft }}%">{{ c.scale.bName }}</span></div></div>
+  <dl class="trio sm"><sc-for list="{{ c.versus }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}<sc-if value="{{ k.tip }}" hint-placeholder-val="{{ false }}"><span class="tipper "><button type="button" aria-label="Goal source: {{ k.tip }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"></circle><path d="M8 7.4v3.4M8 5v.1"></path></svg></button><span class="tiptext" aria-hidden="true">{{ k.tip }}</span></span></sc-if></dd></div></sc-for></dl>
 </section>
 </div>
-<section class="stack"><h2>Performance</h2><div class="kpis"><sc-for list="{{ c.metrics }}" as="k" hint-placeholder-count="5"><div class="kpi fact"><span>{{ k.label }}</span><b>{{ k.value }}</b><span>{{ k.sub }}</span></div></sc-for></div>
-<div class="card flush"><div class="scroll"><table class="t" aria-label="{{ tbl.caption }}">
+<section class="card flush">
+  <div class="cv-top cv-perf"><div class="row" style="gap: 6px"><h2>Performance</h2><span class="tipper "><button type="button" aria-label="Metric availability: {{ c.metricTip }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"></circle><path d="M8 7.4v3.4M8 5v.1"></path></svg></button><span class="tiptext" aria-hidden="true">{{ c.metricTip }}</span></span></div></div>
+  <dl class="cv-strip"><sc-for list="{{ c.metrics }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl>
+  <div class="scroll"><table class="t" aria-label="{{ tbl.caption }}">
 <thead><tr><sc-for list="{{ tbl.cols }}" as="col" hint-placeholder-count="8"><th scope="col" class="{{ col.cls }}" title="{{ col.tip }}">{{ col.t }}</th></sc-for></tr></thead>
 <tbody><sc-for list="{{ tbl.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ r.head.badge.d }}"></path></svg>{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#e3e8ee"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0066ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0066ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ r.head.fn }}">{{ r.head.act }}</x-import></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.badge.d }}"></path></svg>{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#e3e8ee"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0066ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0066ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ c.fn }}">{{ c.act }}</x-import></sc-if></td></sc-for></tr></sc-for></tbody>
-</table></div><sc-if value="{{ tbl.none }}" hint-placeholder-val="{{ false }}"><p class="empty">{{ tbl.empty }}</p></sc-if><p class="note">Metric availability is subject to Windsor.ai platform support and account configuration.</p></div></section>
+</table></div><sc-if value="{{ tbl.none }}" hint-placeholder-val="{{ false }}"><p class="empty">{{ tbl.empty }}</p></sc-if>
+</section>
 <div class="two">
-<section class="card stack">
-  <div class="row between"><h2>{{ c.chartTitle }}</h2><div class="seg" role="group" aria-label="Chart KPI"><sc-for list="{{ c.kpis }}" as="k" hint-placeholder-count="4"><button type="button" class="{{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}">{{ k.label }}</button></sc-for></div></div>
+<section class="card cv-card">
+  <div class="cv-top"><h2>{{ c.chartTitle }}</h2><div class="seg" role="group" aria-label="Chart KPI"><sc-for list="{{ c.kpis }}" as="k" hint-placeholder-count="4"><button type="button" class="{{ k.cls }}" aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}">{{ k.label }}</button></sc-for></div></div>
+  <p class="cv-note">{{ c.chartNote }}</p>
   <div class="chart" onMouseLeave="{{ charts.month.leave }}"><svg viewBox="0 0 560 236" role="img" aria-label="{{ charts.month.alt }}">
 <sc-if value="{{ charts.month.band }}" hint-placeholder-val="{{ false }}"><rect x="{{ charts.month.x1 }}" y="{{ charts.month.band.y }}" width="{{ charts.month.band.w }}" height="{{ charts.month.band.h }}" fill="#e3e8ee"></rect></sc-if>
 <sc-for list="{{ charts.month.ticks }}" as="k" hint-placeholder-count="5"><g><line x1="{{ charts.month.x1 }}" x2="{{ charts.month.x2 }}" y1="{{ k.y }}" y2="{{ k.y }}" stroke="#eceef0" stroke-width="1"></line><text x="42" y="{{ k.ty }}" text-anchor="end">{{ k.t }}</text></g></sc-for>
@@ -350,11 +391,11 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
 <path d="{{ charts.month.path }}" fill="none" stroke="#0066ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
 <sc-for list="{{ charts.month.pts }}" as="d" hint-placeholder-count="7"><g><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.fill }}" stroke="#0066ff" stroke-width="2"></circle><text x="{{ d.x }}" y="{{ charts.month.base }}" text-anchor="middle">{{ d.label }}</text><rect x="{{ d.hx }}" y="{{ charts.month.plotTop }}" width="{{ d.hw }}" height="{{ charts.month.plotH }}" fill="transparent" onMouseEnter="{{ d.enter }}"></rect></g></sc-for>
 </svg><sc-if value="{{ charts.month.tip }}" hint-placeholder-val="{{ false }}"><div class="tipbox" style="left: {{ charts.month.tip.left }}%; top: {{ charts.month.tip.top }}%"><b>{{ charts.month.tip.v }}</b>{{ charts.month.tip.label }}</div></sc-if></div>
-<details><summary>View data table</summary><dl class="dl" style="padding-top: 8px"><sc-for list="{{ charts.month.pts }}" as="d" hint-placeholder-count="7"><div><dt>{{ d.full }}</dt><dd>{{ d.v }}</dd></div></sc-for></dl></details>
-  <p class="muted small">The hollow point is December to date. {{ c.chartNote }}</p>
+<details><summary>Data table</summary><dl class="dl" style="padding-top: 8px"><sc-for list="{{ charts.month.pts }}" as="d" hint-placeholder-count="7"><div><dt>{{ d.full }}</dt><dd>{{ d.v }}</dd></div></sc-for></dl></details>
 </section>
-<section class="card stack">
-  <div class="row between"><h2>{{ c.w.title }}</h2><span class="bdg {{ c.w.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.w.badge.d }}"></path></svg>{{ c.w.badge.label }}</span></div>
+<section class="card cv-card">
+  <div class="cv-top"><div class="row"><h2>{{ c.w.title }}</h2><span class="bdg {{ c.w.badge.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.w.badge.d }}"></path></svg>{{ c.w.badge.label }}</span></div></div>
+  <p class="cv-note">{{ c.w.line }}</p>
   <div class="chart" onMouseLeave="{{ charts.week.leave }}"><svg viewBox="0 0 560 236" role="img" aria-label="{{ charts.week.alt }}">
 <sc-if value="{{ charts.week.band }}" hint-placeholder-val="{{ false }}"><rect x="{{ charts.week.x1 }}" y="{{ charts.week.band.y }}" width="{{ charts.week.band.w }}" height="{{ charts.week.band.h }}" fill="#e3e8ee"></rect></sc-if>
 <sc-for list="{{ charts.week.ticks }}" as="k" hint-placeholder-count="5"><g><line x1="{{ charts.week.x1 }}" x2="{{ charts.week.x2 }}" y1="{{ k.y }}" y2="{{ k.y }}" stroke="#eceef0" stroke-width="1"></line><text x="42" y="{{ k.ty }}" text-anchor="end">{{ k.t }}</text></g></sc-for>
@@ -362,19 +403,18 @@ select.ctl { appearance: none; padding-right: 32px; background-image: linear-gra
 <path d="{{ charts.week.path }}" fill="none" stroke="#0066ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
 <sc-for list="{{ charts.week.pts }}" as="d" hint-placeholder-count="7"><g><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="{{ d.fill }}" stroke="#0066ff" stroke-width="2"></circle><text x="{{ d.x }}" y="{{ charts.week.base }}" text-anchor="middle">{{ d.label }}</text><rect x="{{ d.hx }}" y="{{ charts.week.plotTop }}" width="{{ d.hw }}" height="{{ charts.week.plotH }}" fill="transparent" onMouseEnter="{{ d.enter }}"></rect></g></sc-for>
 </svg><sc-if value="{{ charts.week.tip }}" hint-placeholder-val="{{ false }}"><div class="tipbox" style="left: {{ charts.week.tip.left }}%; top: {{ charts.week.tip.top }}%"><b>{{ charts.week.tip.v }}</b>{{ charts.week.tip.label }}</div></sc-if></div>
-<details><summary>View data table</summary><dl class="dl" style="padding-top: 8px"><sc-for list="{{ charts.week.pts }}" as="d" hint-placeholder-count="7"><div><dt>{{ d.full }}</dt><dd>{{ d.v }}</dd></div></sc-for></dl></details>
-  <div class="facts"><sc-for list="{{ c.w.facts }}" as="k" hint-placeholder-count="4"><div><span class="muted small">{{ k.label }}</span><b>{{ k.value }}</b></div></sc-for></div>
-  <p class="muted small">The shaded band is the normal range. {{ c.w.read }}</p>
+<details><summary>Data table</summary><dl class="dl" style="padding-top: 8px"><sc-for list="{{ charts.week.pts }}" as="d" hint-placeholder-count="7"><div><dt>{{ d.full }}</dt><dd>{{ d.v }}</dd></div></sc-for></dl></details>
 </section>
 </div>
 <div class="two">
-<section class="card stack"><div class="row between"><h2>Team Activity</h2></div>
-  <ul class="feed"><sc-for list="{{ c.updates }}" as="u" hint-placeholder-count="4"><li><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Avatar" initials="{{ u.initials }}" size="{{ 32 }}"></x-import><div><p>{{ u.text }}</p><p><b style="font-weight: 600">Action:</b> {{ u.action }}</p><p class="muted small">{{ u.who }}, {{ u.day }}. {{ u.type }}</p></div><div><span class="bdg {{ u.follow.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ u.follow.d }}"></path></svg>{{ u.follow.label }}</span></div></li></sc-for></ul>
+<section class="card cv-card"><div class="cv-top"><h2>Team Activity</h2></div>
+  <ul class="feed"><sc-for list="{{ c.updates }}" as="u" hint-placeholder-count="4"><li><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Avatar" initials="{{ u.initials }}" size="{{ 32 }}"></x-import><div><p>{{ u.text }}</p><p><b style="font-weight: 600">Action:</b> {{ u.action }}</p><p class="muted small">{{ u.who }}, {{ u.day }}</p></div><div><span class="bdg {{ u.follow.tone }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ u.follow.d }}"></path></svg>{{ u.follow.label }}</span></div></li></sc-for></ul>
 </section>
-<section class="card stack"><div class="row between"><h2>Manual Data</h2><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="secondary" size="sm" on-click="{{ c.manual }}">Add Manual Data</x-import></div>
-  <sc-if value="{{ c.hasEntries }}" hint-placeholder-val="{{ false }}"><ul class="feed"><sc-for list="{{ c.entries }}" as="m" hint-placeholder-count="4"><li><span class="bdg none">Manual</span><div><p><b style="font-weight: 600">{{ m.text }}</b></p><p class="muted small">{{ m.sub }}</p></div></li></sc-for></ul></sc-if>
-  <p class="muted">Use manual entries when a platform metric is not available automatically.</p>
+<section class="card cv-card"><div class="cv-top"><h2>Manual Data</h2><div class="cv-edge"><x-import component-from-global-scope="BlintoDesignSystem_2e95b3.Button" variant="ghost" size="sm" on-click="{{ c.manual }}">Add Manual Data</x-import></div></div>
+  <sc-if value="{{ c.hasEntries }}" hint-placeholder-val="{{ false }}"><ul class="feed cv-entries"><sc-for list="{{ c.entries }}" as="m" hint-placeholder-count="4"><li><div><p><b style="font-weight: 600">{{ m.text }}</b></p><p class="muted small">{{ m.sub }}</p></div></li></sc-for></ul></sc-if>
+  <sc-if value="{{ c.noEntries }}" hint-placeholder-val="{{ false }}"><p class="muted">No manual entries.</p></sc-if>
 </section>
+</div>
 </div>
 </sc-if>
 </main>
@@ -632,8 +672,9 @@ const benchOf = (kpi, months, n) => roundKpi(kpi, sum(months.slice(-n), (m) => (
 const ICON = { good: 'M3.5 8.5l3 3 6-7', warn: 'M8 3.5v5.5M8 12v.5', bad: 'M4.5 4.5l7 7M11.5 4.5l-7 7', none: 'M4 8h8', sync: 'M12.5 8a4.5 4.5 0 1 1-1.5-3.4M11.5 2.5v2.4h-2.4' };
 const badge = (tone, label) => ({ tone, label, d: ICON[tone] || ICON.none });
 const HEALTH = { critical: badge('bad', 'Critical'), attention: badge('warn', 'Needs Attention'), data: badge('none', 'Data Issue'), healthy: badge('good', 'Healthy') };
-const PERF = { good: badge('good', 'At or Better Than Goal'), warn: badge('warn', 'Better Than Benchmark'), bad: badge('bad', 'Worse Than Benchmark'), none: badge('none', 'Not Evaluated') };
+const PERF = { good: badge('good', 'Goal Met'), warn: badge('warn', 'Short of Goal'), bad: badge('bad', 'Underperforming'), none: badge('none', 'On Hold') };
 const PACE = { on: badge('good', 'On Track'), over: badge('bad', 'Overpacing'), overMild: badge('warn', 'Overpacing'), under: badge('warn', 'Underpacing'), none: badge('none', 'Unverified') };
+const METRIC_TIP = 'Metric availability is subject to Windsor.ai platform support and account configuration.';
 const SYNC = { Connected: badge('good', 'Connected'), Syncing: badge('sync', 'Syncing'), Stale: badge('warn', 'Stale'), Error: badge('bad', 'Error'), Manual: badge('none', 'Manual') };
 const FOLLOW = { 'In Progress': 'blue', Scheduled: 'blue', 'Waiting on Client': 'warn', Monitoring: 'none', Done: 'good', 'Not Started': 'none' };
 const NAV = [
@@ -661,14 +702,14 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       view: 'dashboard', client: 'northstar', channelClient: 'northstar', q: '', filters: {}, period: 'mtd', chartKpi: '', hover: null, menu: false,
-      updates: UPDATES, manual: MANUAL, goals: {}, synced: {}, syncing: { 'horizon|Microsoft Ads': true }, modal: null, toast: '',
+      updates: UPDATES, manual: MANUAL, goals: {}, info: {}, synced: {}, syncing: { 'horizon|Microsoft Ads': true }, modal: null, toast: '',
       rules: { pace: 10, overspend: 25, variation: 6.5, critical: 15 },
     };
   }
 
   /* ---------- Derived account model ---------- */
   account(base, periodId = 'mtd') {
-    const s = this.state, c = { ...base, ...(s.goals[base.id] || {}) }, period = PERIODS.find((p) => p.id === periodId);
+    const s = this.state, c = { ...base, ...(s.goals[base.id] || {}), ...(s.info[base.id] || {}) }, period = PERIODS.find((p) => p.id === periodId);
     const isFresh = !!s.synced[c.id], extra = s.manual.filter((m) => m.client === c.id && !m.counted);
     const now = base.ch.map(([platform, budget, spend, primary], i) => {
       const f = base.fresh && isFresh ? base.fresh[i] : [spend, primary], t = totals(base, f[0], f[1]);
@@ -721,7 +762,7 @@ class Component extends DCLogic {
     const recent = sum(vals.slice(-3), (x) => x) / 3, before = sum(vals.slice(0, 5), (x) => x) / 5, drift = ((recent - before) / before) * (isR ? 1 : -1);
     const trend = drift > 0.04 ? 'Improving' : drift < -0.04 ? 'Worsening' : 'Steady';
     const key = a.dataIssue ? 'none' : worse(cur) ? (worse(prev) ? 'bad' : 'warn') : better(cur) ? 'better' : 'in';
-    const b1 = { none: badge('none', 'Not Evaluated'), bad: badge('bad', 'Outside Range 2+ Weeks'), warn: badge('warn', 'Watch, One Week'), better: badge('good', 'Better Than Normal'), in: badge('good', 'Normal Variation') }[key];
+    const b1 = { none: badge('none', 'On Hold'), bad: badge('bad', 'Out of Range'), warn: badge('warn', 'Watch'), better: badge('good', 'Better'), in: badge('good', 'Normal') }[key];
     const read = { none: 'Weekly values are held back until the source syncs.', bad: 'More than one week outside the normal range. Review the account.', warn: 'One week outside the normal range. Watch before making changes.', better: 'Performing better than the normal range.', in: 'Movement is inside the normal range. No action needed.' }[key];
     return { kpi, vals, bench, lo, hi, cur, prev, change, trend, key, badge: b1, read, good: isR ? change >= 0 : change <= 0 };
   }
@@ -745,12 +786,16 @@ class Component extends DCLogic {
   }
   addUpdate(id) { return this.show('update', { client: id || 'northstar', date: '2026-12-21', who: TEAM[0], type: 'Optimization', text: '', action: '', status: 'In Progress' }); }
   addManual(id) { const c = CLIENTS.find((x) => x.id === (id || 'harbor')); return this.show('manual', { client: c.id, platform: c.ch[c.ch.length - 1][0], date: '2026-12-20', metric: 'Leads', value: '', note: '' }); }
+  clientSettings(a) { return this.show('client', { client: a.id, industry: a.industry, lead: a.lead }); }
   editGoal(a) { return this.show('goal', { client: a.id, kpi: a.kpi, source: a.source, goal: String(a.goal), period: String(a.period) }); }
   save() {
     const { type, form: f } = this.state.modal, name = CLIENTS.find((c) => c.id === f.client).name, fail = (error) => this.setState((s) => ({ modal: { ...s.modal, error } }));
     if (type === 'update') {
       if (!f.text.trim()) return fail('Describe what changed before saving.');
       this.setState((s) => ({ updates: [{ ...f, action: f.action.trim() || 'No action needed', id: 'u' + Date.now() }, ...s.updates] })); this.toast(`Update added for ${name}.`);
+    } else if (type === 'client') {
+      if (!f.industry.trim()) return fail('Enter an industry.');
+      this.setState((s) => ({ info: { ...s.info, [f.client]: { industry: f.industry.trim(), lead: f.lead } } })); this.toast(`Settings saved for ${name}.`);
     } else if (type === 'manual') {
       const v = parseFloat(f.value);
       if (!(v > 0)) return fail('Enter a value greater than zero.');
@@ -774,7 +819,7 @@ class Component extends DCLogic {
   /* ---------- View helpers ---------- */
   filter(key, label, options) {
     const id = this.state.view + '.' + key, value = this.state.filters[id] || 'All';
-    return { id, label, value, options: ['All', ...options].map((o) => (Array.isArray(o) ? { v: o[0], t: o[1] } : { v: o, t: o })), set: (e) => { const v = e.target.value; this.setState((s) => ({ filters: { ...s.filters, [id]: v } })); } };
+    return { id, label, value, cls: '', options: ['All', ...options].map((o) => (Array.isArray(o) ? { v: o[0], t: o[1] } : { v: o, t: o })), set: (e) => { const v = e.target.value; this.setState((s) => ({ filters: { ...s.filters, [id]: v } })); } };
   }
   table(caption, cols, rows, empty) {
     return { caption, cols: cols.map((c) => { const [t, cls, tip] = Array.isArray(c) ? c : [c, '', '']; return { t, cls: cls || '', tip: tip || t }; }),
@@ -783,11 +828,11 @@ class Component extends DCLogic {
   scale(kpi, actual, goal, bench) {
     const vals = [goal, bench, actual].filter((x) => x != null), min = Math.min(...vals), max = Math.max(...vals), pad = Math.max((max - min), max * 0.08), lo = min - pad, hi = max + pad, x = (v) => ((v - lo) / (hi - lo)) * 100;
     const a = Math.min(goal, bench), b = Math.max(goal, bench), up = higherWins(kpi), aName = a === goal ? 'Goal' : 'Benchmark', bName = a === goal ? 'Benchmark' : 'Goal';
-    return { z1: x(a).toFixed(1), z2: (x(b) - x(a)).toFixed(1), z3: (100 - x(b)).toFixed(1), t1: up ? 'bad' : 'good', t3: up ? 'good' : 'bad', x: actual == null ? 0 : x(actual).toFixed(1), has: actual != null, actual: fmtKpi(kpi, actual), aLabel: `${aName} ${fmtKpi(kpi, a)}`, bLabel: `${bName} ${fmtKpi(kpi, b)}`, aRight: (100 - x(a)).toFixed(1), bLeft: x(b).toFixed(1),
+    return { z1: x(a).toFixed(1), z2: (x(b) - x(a)).toFixed(1), z3: (100 - x(b)).toFixed(1), t1: up ? 'bad' : 'good', t3: up ? 'good' : 'bad', x: actual == null ? 0 : x(actual).toFixed(1), has: actual != null, actual: fmtKpi(kpi, actual), aName, bName, aLabel: `${aName} ${fmtKpi(kpi, a)}`, bLabel: `${bName} ${fmtKpi(kpi, b)}`, aRight: (100 - x(a)).toFixed(1), bLeft: x(b).toFixed(1),
       alt: `${kpi} ${fmtKpi(kpi, actual)}, goal ${fmtKpi(kpi, goal)}, benchmark ${fmtKpi(kpi, bench)}` };
   }
   rule(a) { const g = fmtKpi(a.kpi, a.goal), m = fmtKpi(a.kpi, a.bench), up = higherWins(a.kpi); return { green: `${g} or ${up ? 'higher' : 'lower'}`, yellow: up ? `${m} up to ${g}` : `Above ${g}, up to ${m}`, red: `${up ? 'Below' : 'Above'} ${m}` }; }
-  gapText(kpi, v, ref) { const d = roundKpi(kpi, Math.abs(v - ref)); return v == null ? 'No data' : d === 0 ? 'Equal' : `${fmtKpi(kpi, d)} ${v > ref ? 'higher' : 'lower'}, ${asGood(kpi, v, ref) ? 'better' : 'worse'} (${pct(Math.abs(v - ref) / ref, 1)})`; }
+  gapText(kpi, v, ref) { const d = Math.abs(v - ref) / ref; return v == null ? 'No data' : d < 0.0005 ? 'Equal' : `${pct(d, 1)} ${asGood(kpi, v, ref) ? 'better' : 'worse'}`; }
   chart(id, kpi, points, refs, band) {
     const W = 560, H = 236, L = 50, R = 118, T = 22, B = 30, all = [...points.map((p) => p.v), ...refs.map((r) => r.v), ...(band || [])];
     let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.15 || 1, rough = (hi - lo + 2 * pad) / 4, mag = 10 ** Math.floor(Math.log10(rough)), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= rough);
@@ -807,7 +852,7 @@ class Component extends DCLogic {
     const all = [...w.vals, w.lo, w.hi], lo = Math.min(...all), hi = Math.max(...all), y = (v) => 3 + ((hi - v) / (hi - lo)) * 26, x = (i) => 4 + i * 14;
     return { d: w.vals.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v).toFixed(1)).join(' '), by: y(w.hi).toFixed(1), bh: (y(w.lo) - y(w.hi)).toFixed(1), cx: x(7), cy: y(w.cur).toFixed(1), alt: `Eight-week trend: ${w.trend}` };
   }
-  updateRow(u) { const c = CLIENTS.find((x) => x.id === u.client); return { ...u, name: c.name, day: day(u.date), initials: u.who.split(' ').map((p) => p[0]).join(''), follow: badge(FOLLOW[u.status] || 'none', u.status), open: this.open(c.id) }; }
+  updateRow(u) { const c = CLIENTS.find((x) => x.id === u.client); return { ...u, name: c.name, day: day(u.date), initials: u.who.split(' ').map((p) => p[0]).join(''), follow: badge(FOLLOW[u.status] || 'none', u.status === 'Waiting on Client' ? 'Waiting' : u.status), open: this.open(c.id) }; }
 
   renderVals() {
     const s = this.state, v = s.view, all = CLIENTS.map((c) => this.account(c)), order = ['critical', 'attention', 'data', 'healthy'];
@@ -821,22 +866,26 @@ class Component extends DCLogic {
     let filters = [], tbl = null, count = '', showPeriod = false, note = '';
 
     if (v === 'dashboard') {
-      const cards = [['Total Clients', all.length, '', 'All active accounts', {}], ['Healthy', n((a) => a.health === 'healthy'), 'good', 'No action needed', { health: 'healthy' }], ['Needs Attention', n((a) => a.health === 'attention'), 'warn', 'Review this week', { health: 'attention' }], ['Critical', n((a) => a.health === 'critical'), 'bad', 'Act today', { health: 'critical' }],
-        ['Budget Issues', n((a) => !a.dataIssue && a.pace.key !== 'on'), 'warn', 'Over or underpacing', { budget: 'issue' }], ['Performance Issues', n((a) => a.perf === 'bad'), 'bad', 'Worse than benchmark', { perf: 'bad' }], ['Data Issues', n((a) => a.dataIssue), 'none', 'Cannot be evaluated', { health: 'data' }]];
-      const current = JSON.stringify(Object.fromEntries(['client', 'platform', 'health', 'budget', 'perf'].filter((k) => val(k) !== 'All').map((k) => [k, val(k)])));
-      view.cards = cards.map(([label, value, tone, sub, f]) => ({ label, value, tone, sub, pressed: String(current === JSON.stringify(f)), cls: current === JSON.stringify(f) ? 'on' : '', pick: () => this.setState({ q: '', filters: { ...s.filters, 'dashboard.client': 'All', 'dashboard.platform': 'All', 'dashboard.budget': 'All', 'dashboard.perf': 'All', 'dashboard.health': 'All', ...Object.fromEntries(Object.entries(f).map(([k, x]) => ['dashboard.' + k, x])) } }) }));
-      view.alerts = all.filter((a) => a.health !== 'healthy').sort((a, c) => order.indexOf(a.health) - order.indexOf(c.health)).map((a) => ({ name: a.name, badge: HEALTH[a.health], reasons: a.reasons, open: this.open(a.id), add: this.addUpdate(a.id), u: a.latest ? this.updateRow(a.latest) : null, noAction: !a.latest }));
-      view.alertCount = view.alerts.length;
+      view.cards = [['Total Clients', all.length, '', 'All active accounts'], ['Healthy', n((a) => a.health === 'healthy'), 'good', 'No action needed'], ['Overspending', n((a) => a.pace.label === 'Overpacing'), 'bad', 'Projected over budget'],
+        ['Underpacing', n((a) => a.pace.label === 'Underpacing'), 'warn', 'Projected under budget'], ['Underperforming', n((a) => a.perf === 'bad'), 'bad', 'Worse than benchmark']].map(([label, value, tone, sub]) => ({ label, value, tone, sub }));
+      const review = all.filter((a) => a.health !== 'healthy').sort((a, c) => order.indexOf(a.health) - order.indexOf(c.health));
+      view.alerts = review.slice(0, 3).map((a) => ({ name: a.name, badge: HEALTH[a.health], reasons: a.reasons, open: this.open(a.id), add: this.addUpdate(a.id), u: a.latest ? this.updateRow(a.latest) : null, noAction: !a.latest }));
+      view.alertTitle = review.length ? `${review.length} ${review.length === 1 ? 'Account' : 'Accounts'} to Review` : 'No Accounts to Review';
+      view.alertNote = review.length > 3 ? `Showing 3 of ${review.length}. Most urgent first.` : review.length ? 'Most urgent first' : '';
+      view.moreAlerts = review.length > 3; view.hasAlerts = review.length > 0; view.noAlerts = !review.length;
+      const toClients = (preset) => () => this.go('clients', { filters: { ...Object.fromEntries(Object.entries(s.filters).filter(([k]) => !k.startsWith('clients.'))), ...preset } });
+      view.seeMore = toClients({ 'clients.health': 'review' });
       view.scenarios = SCENARIOS.map(([letter, label, id]) => ({ letter, label, name: CLIENTS.find((c) => c.id === id).name, open: this.open(id) }));
-      filters = [fClient(), fPlat(), this.filter('health', 'Account Health', order.map((k) => [k, HEALTH[k].label])), this.filter('budget', 'Budget Status', ['On Track', 'Overpacing', 'Underpacing', 'Unverified', ['issue', 'Any Budget Issue']]), this.filter('perf', 'Performance', perfNames)];
-      const rows = all.filter((a) => byClient(a) && (val('platform') === 'All' || a.rows.some((r) => r.platform === val('platform'))) && is('health', a.health) && (is('budget', a.pace.label) || (val('budget') === 'issue' && !a.dataIssue && a.pace.key !== 'on')) && is('perf', a.perf)).sort((a, c) => order.indexOf(a.health) - order.indexOf(c.health));
-      count = `${rows.length} of ${all.length} accounts. Scroll sideways for all columns.`;
+      const rows = [...all].sort((a, c) => order.indexOf(a.health) - order.indexOf(c.health)).slice(0, 5);
+      count = `Showing 5 of ${all.length}. Scroll sideways for all columns.`;
+      view.seeAll = toClients({});
       tbl = this.table('Account Health by Client', [['Client', 'w170'], ['Overall Health', 'w230'], ['Budget Status', 'w120'], ['Spend', 'num'], ['Monthly Budget', 'num'], ['Budget %', 'num w110', 'The tick marks how much of the month has passed'], 'Primary KPI', ['Actual', 'num'], ['Goal', 'num'], ['Benchmark', 'num'], ['Performance Status', 'w190'], ['Last Data Refresh', 'w130'], ['Latest Update', 'w340'], 'Action'],
         rows.map((a) => ({ go: this.open(a.id), cells: [link(a, a.rows.map((r) => r.platform.replace(' Ads', '')).join(', ')), b(HEALTH[a.health], a.reasons[0]), b(a.pace.badge), num(money(a.mtd.spend)), num(money(a.budget)), bar(a.pace), t(a.kpi), num(goalText(a, a.actual)), num(goalText(a, a.goal), a.source === 'Internal Goal' ? 'Internal' : ''), num(goalText(a, a.bench)), b(PERF[a.perf]), t(a.refresh, a.dataIssue ? '4 days old' : ''), t(a.latest ? a.latest.text : 'No updates yet', a.latest ? `${a.latest.who}, ${day(a.latest.date)}` : '', 'clip'), act('Review', this.open(a.id))] })));
     }
     if (v === 'clients') {
-      filters = [fPlat(), this.filter('health', 'Account Health', order.map((k) => [k, HEALTH[k].label])), this.filter('source', 'Goal Source', ['Client Provided', 'Internal Goal'])];
-      const rows = all.filter((a) => byClient(a) && (val('platform') === 'All' || a.rows.some((r) => r.platform === val('platform'))) && is('health', a.health) && is('source', a.source));
+      filters = [fPlat(), { ...this.filter('health', 'Account Health', [['review', 'Accounts to Review'], ...order.map((k) => [k, HEALTH[k].label])]), cls: 'wide' }, this.filter('budget', 'Budget Status', ['On Track', 'Overpacing', 'Underpacing', 'Unverified', ['issue', 'Any Budget Issue']]), this.filter('perf', 'Performance', perfNames), this.filter('source', 'Goal Source', ['Client Provided', 'Internal Goal'])];
+      const rows = all.filter((a) => byClient(a) && (val('platform') === 'All' || a.rows.some((r) => r.platform === val('platform'))) && (is('health', a.health) || (val('health') === 'review' && a.health !== 'healthy')) && (is('budget', a.pace.label) || (val('budget') === 'issue' && !a.dataIssue && a.pace.key !== 'on')) && is('perf', a.perf) && is('source', a.source));
+      if (val('health') === 'review') rows.sort((a, c) => order.indexOf(a.health) - order.indexOf(c.health));
       count = `${rows.length} of ${all.length} clients`;
       tbl = this.table('All Clients', [['Client', 'w200'], ['Account Health', 'w200'], ['Platforms', 'w200'], 'Account Lead', ['Monthly Budget', 'num'], 'Primary KPI', 'Goal Source', 'Action'], rows.map((a) => ({ go: this.open(a.id), cells: [link(a, a.industry), b(HEALTH[a.health], a.reasons[0]), t(a.rows.map((r) => r.platform).join(', '), '', 'wrap'), t(a.lead), num(money(a.budget)), t(a.kpi), t(a.source), act('Open', this.open(a.id))] })));
     }
@@ -869,18 +918,17 @@ class Component extends DCLogic {
     if (v === 'weekly') {
       const wk = all.map((a) => ({ a, w: this.weekly(a) })), cnt = (k) => wk.filter((x) => k.includes(x.w.key)).length;
       view.weekCards = [['Review', cnt(['bad']), 'bad', 'Outside the normal range for two or more weeks'], ['Watch', cnt(['warn']), 'warn', 'Outside the range for one week only'], ['Normal or Better', cnt(['in', 'better']), 'good', 'No reaction needed']].map(([label, value, tone, sub]) => ({ label, value, tone, sub }));
-      filters = [fClient(), fKpi(), this.filter('week', 'Status', [['bad', 'Outside Range 2+ Weeks'], ['warn', 'Watch, One Week'], ['in', 'Normal Variation'], ['better', 'Better Than Normal'], ['none', 'Not Evaluated']])];
+      filters = [fClient(), fKpi(), this.filter('week', 'Status', [['bad', 'Out of Range'], ['warn', 'Watch'], ['in', 'Normal'], ['better', 'Better'], ['none', 'On Hold']])];
       const rank = ['bad', 'warn', 'none', 'in', 'better'], rows = wk.filter(({ a, w }) => byClient(a) && is('kpi', w.kpi) && is('week', w.key)).sort((x, y) => rank.indexOf(x.w.key) - rank.indexOf(y.w.key)); count = `${rows.length} of ${all.length} accounts`;
       tbl = this.table('Week of Dec 14 to 20', [['Client', 'w170'], ['Current Week', 'num', 'Dec 14 to 20'], ['Previous Week', 'num', 'Dec 7 to 13'], ['Change %', 'num'], ['Benchmark', 'num'], ['Normal Range', 'w130'], ['Trend', 'w190', 'Eight weeks. The shaded band is the normal range'], ['Status', 'w260']],
         rows.map(({ a, w }) => ({ go: this.open(a.id), cells: [link(a, w.kpi), num(a.dataIssue ? 'No data' : fmtKpi(w.kpi, w.cur)), num(a.dataIssue ? 'No data' : fmtKpi(w.kpi, w.prev)), a.dataIssue ? num('No data') : num((w.change > 0 ? '+' : '') + pct(w.change, 1), w.good ? 'Better' : 'Worse'), num(fmtKpi(w.kpi, w.bench)), t(`${fmtKpi(w.kpi, w.lo)} to ${fmtKpi(w.kpi, w.hi)}`), a.dataIssue ? t('On hold') : { spark: this.spark(w), v: w.trend, cls: 'sparkcell' }, b(w.badge, w.read)] })));
       note = `Normal range is the benchmark plus or minus ${s.rules.variation}%. One week outside the range never makes an account Critical.`;
     }
     if (v === 'monthly') {
-      filters = [fClient(), fKpi(), this.filter('status', 'Status', [['good', 'Green'], ['warn', 'Yellow'], ['bad', 'Red'], ['none', 'Not Evaluated']])]; showPeriod = true;
+      filters = [fClient(), fKpi(), this.filter('status', 'Status', perfNames)]; showPeriod = true;
       const rows = CLIENTS.map((c) => this.account(c, s.period)).filter((a) => byClient(a) && is('kpi', a.kpi) && is('status', a.perf)); count = `${rows.length} of ${all.length} clients`;
-      const label = { good: 'Green, goal met', warn: 'Yellow, short of goal', bad: 'Red, worse than benchmark', none: 'Not evaluated' };
       tbl = this.table('Monthly Goals', [['Client', 'w200'], 'KPI', ['Monthly Goal', 'num'], ['Actual', 'num'], ['Historical Benchmark', 'num'], ['Variance to Goal', 'num'], ['Status', 'w200'], ['Notes', 'w260']],
-        rows.map((a) => { const d = (a.actual - a.goal) / a.goal, ok = a.perf !== 'none'; return { go: this.open(a.id), cells: [link(a), t(a.kpi), num(goalText(a, a.goal), a.source === 'Internal Goal' ? 'Internal' : ''), num(goalText(a, a.actual), ok ? '' : 'Through Dec 16'), num(goalText(a, a.bench)), ok ? num((d > 0 ? '+' : '') + pct(d, 1), Math.abs(d) < 0.0005 ? 'At goal' : asGood(a.kpi, a.actual, a.goal) ? 'Better' : 'Worse') : num('On hold'), b(badge(a.perf, label[a.perf])), t(s.period === 'mtd' ? a.note : 'Closed period. See current month for active notes.', '', 'wrap')] }; }));
+        rows.map((a) => { const d = (a.actual - a.goal) / a.goal, ok = a.perf !== 'none'; return { go: this.open(a.id), cells: [link(a), t(a.kpi), num(goalText(a, a.goal), a.source === 'Internal Goal' ? 'Internal' : ''), num(goalText(a, a.actual), ok ? '' : 'Through Dec 16'), num(goalText(a, a.bench)), ok ? num((d > 0 ? '+' : '') + pct(d, 1), Math.abs(d) < 0.0005 ? 'At goal' : asGood(a.kpi, a.actual, a.goal) ? 'Better' : 'Worse') : num('On hold'), b(PERF[a.perf]), t(s.period === 'mtd' ? a.note : 'Closed period. See current month for active notes.', '', 'wrap')] }; }));
       note = 'The spreadsheet tab keeps running next to this page until the numbers have been validated.';
     }
     if (v === 'channels') {
@@ -892,7 +940,7 @@ class Component extends DCLogic {
       note = 'Channel goals scale the account goal by each channel’s own benchmark, so a naturally higher-cost channel is judged fairly.';
     }
     if (v === 'updates') {
-      filters = [fClient(), this.filter('who', 'Team Member', TEAM), this.filter('type', 'Update Type', ['Budget', 'Performance', 'Optimization', 'Creative', 'Data', 'Strategy']), this.filter('follow', 'Follow-up Status', Object.keys(FOLLOW))];
+      filters = [fClient(), this.filter('who', 'Team Member', TEAM), this.filter('type', 'Update Type', ['Budget', 'Performance', 'Optimization', 'Creative', 'Data', 'Strategy']), this.filter('follow', 'Follow-up Status', Object.keys(FOLLOW).map((k) => [k, k === 'Waiting on Client' ? 'Waiting' : k]))];
       const rows = this.log().map((u) => this.updateRow(u)).filter((u) => (!q || (u.name + u.text + u.action).toLowerCase().includes(q)) && is('client', u.client) && is('who', u.who) && is('type', u.type) && is('follow', u.status)); count = `${rows.length} of ${s.updates.length} updates`;
       tbl = this.table('Updates and Optimization Actions', [['Client', 'w170'], 'Date', ['Team Member', 'w120'], 'Update Type', ['Update', 'w260'], ['Optimization Action', 'w260'], ['Follow-up Status', 'w140']], rows.map((u) => ({ cells: [{ link: u.name, fn: u.open }, t(u.day), t(u.who), t(u.type), t(u.text, '', 'wrap'), t(u.action, '', 'wrap'), b(u.follow)] })));
     }
@@ -913,19 +961,22 @@ class Component extends DCLogic {
       const c = CLIENTS.find((x) => x.id === s.client), a = this.account(c, s.period), now = this.account(c), w = this.weekly(now), k = s.chartKpi || a.kpi, own = k === a.kpi, p = now.pace, bk = own ? a.bench : benchOf(k, c.months, a.period), ch = kpiOf(k, now.mtd);
       const points = c.months.slice(-6).map((m, i) => ({ label: MONTHS[i + 6].slice(0, 3), full: MONTHS[i + 6], v: kpiOf(k, m) })); if (!now.dataIssue && ch != null) points.push({ label: 'Dec', full: 'Dec 2026, month to date', v: ch, partial: true });
       const wpts = w.vals.slice(0, now.dataIssue ? 6 : 8).map((x, i) => ({ label: WEEKS[i], full: 'Week of ' + WEEKS[i], v: x }));
-      const meaning = { good: `${a.kpi} is at or better than goal.`, warn: 'Better than benchmark, but goal not achieved.', bad: `${a.kpi} is worse than the historical benchmark.`, none: 'Performance is on hold until every source has synced.' }[a.perf];
+      const periodLabel = PERIODS.find((x) => x.id === s.period).label;
       showPeriod = true;
-      view.c = { name: a.name, badge: HEALTH[now.health], reasons: now.reasons, industry: a.industry, lead: a.lead, platforms: a.rows.map((r) => r.platform).join(', '), refresh: now.refresh, dataIssue: now.dataIssue, retry: this.retry(now, a.rows[0].platform), syncing: now.rows.some((r) => r.sync.status === 'Syncing'), back: () => this.go('dashboard'), add: this.addUpdate(a.id), manual: this.addManual(a.id), editGoal: this.editGoal(a),
-        cards: [['Monthly Budget', money(now.budget), 'December 2026'], ['Spend', money(now.mtd.spend), now.dataIssue ? 'Through Dec 16' : 'Through Dec 20'], ['Budget Used', pct(p.used), `${pct(ELAPSED / DAYS)} of month passed`], ['Projected Spend', money(p.projected), pct(p.ratio) + ' of budget'], ['Primary KPI', a.kpi, higherWins(a.kpi) ? 'Higher is better' : 'Lower is better'], ['Current ' + a.kpi, goalText(a, a.actual), PERIODS.find((x) => x.id === s.period).label], ['Goal', goalText(a, a.goal), a.source], ['Benchmark', goalText(a, a.bench), a.period + '-month average']].map(([label, value, sub]) => ({ label, value, sub })),
-        pace: p.badge, used: Math.min(100, p.used * 100).toFixed(1), usedText: pct(p.used, 1), proj: Math.min(100, (p.ratio / 1.4) * 100).toFixed(1), projText: `${money(p.projected)} projected`, mark: ((ELAPSED / DAYS) * 100).toFixed(1), full: (100 / 1.4).toFixed(1),
-        budget: [['Monthly Budget', money(now.budget)], ['Spend to Date', money(now.mtd.spend)], ['Remaining Budget', money(p.left)], ['Budget Used', pct(p.used, 1)], ['Recommended Daily Spend', money(p.daily) + ' a day'], ['Average Daily Spend So Far', money(p.avg) + ' a day'], ['Projected End-of-Month Spend', money(p.projected)]].map(([label, value]) => ({ label, value })),
-        kpi: a.kpi, scale: this.scale(a.kpi, a.actual, a.goal, a.bench), perf: PERF[a.perf], meaning, rule: this.rule(a), versus: [{ label: 'Compared With Goal', value: this.gapText(a.kpi, a.actual, a.goal) }, { label: 'Compared With Benchmark', value: this.gapText(a.kpi, a.actual, a.bench) }], goal: [['Actual', goalText(a, a.actual), ''], ['Goal', goalText(a, a.goal), a.source], ['Historical Benchmark', goalText(a, a.bench), a.period + '-month average']].map(([label, value, sub]) => ({ label, value, sub })), internal: a.source === 'Internal Goal', internalText: `No client goal is set. The system averaged the last ${a.period} months to get a ${goalText(a, a.bench)} benchmark, then set an internal goal ${pct(Math.abs(a.goal - a.bench) / a.bench)} better.`,
-        metrics: [['Spend', money(a.t.spend)], ['Leads', a.t.leads.toLocaleString('en-US')], ['Conversions', a.t.conv.toLocaleString('en-US')], ['Revenue', money(a.t.rev)], ['CPL', fmtKpi('CPL', kpiOf('CPL', a.t))], ['CPA', fmtKpi('CPA', kpiOf('CPA', a.t))], ['ROAS', fmtKpi('ROAS', kpiOf('ROAS', a.t))]].map(([label, value]) => ({ label, value })),
+      view.c = { name: a.name, badge: HEALTH[now.health], reasons: now.reasons, showReasons: now.health !== 'healthy', settings: this.clientSettings(a), metricTip: METRIC_TIP, lead: a.lead, platforms: a.rows.map((r) => r.platform).join(', '), refresh: now.refresh, dataIssue: now.dataIssue, retry: this.retry(now, a.rows[0].platform), syncing: now.rows.some((r) => r.sync.status === 'Syncing'), back: () => this.go('dashboard'), add: this.addUpdate(a.id), manual: this.addManual(a.id), editGoal: this.editGoal(a),
+        pace: p.badge, used: Math.min(100, p.used * 100).toFixed(1), usedText: pct(p.used, 1), mark: (((now.dataIssue ? 16 : ELAPSED) / DAYS) * 100).toFixed(1), dayText: `Day ${now.dataIssue ? 16 : ELAPSED} of ${DAYS}`,
+        budgetTop: [['Monthly Budget', money(now.budget)], ['Spend to Date', money(now.mtd.spend)], ['Remaining', money(p.left)]].map(([label, value]) => ({ label, value })),
+        budgetMore: [['Projected Spend', `${money(p.projected)} (${pct(p.ratio)})`], ['Recommended Daily', money(p.daily)], ['Average Daily', money(p.avg)]].map(([label, value]) => ({ label, value })),
+        scale: this.scale(a.kpi, a.actual, a.goal, a.bench), perf: PERF[a.perf],
+        goal: [['Actual ' + a.kpi, goalText(a, a.actual)], ['Goal', goalText(a, a.goal)], [a.period + '-Month Benchmark', goalText(a, a.bench)]].map(([label, value]) => ({ label, value })),
+        versus: [['Goal Source', a.source === 'Internal Goal' ? 'Internal' : 'Client', a.source === 'Internal Goal' ? `No client goal is set. This internal goal is ${pct(Math.abs(a.goal - a.bench) / a.bench)} better than the ${a.period}-month benchmark.` : ''], ['Vs. Goal', a.perf === 'none' ? 'On hold' : this.gapText(a.kpi, a.actual, a.goal)], ['Vs. Benchmark', a.perf === 'none' ? 'On hold' : this.gapText(a.kpi, a.actual, a.bench)]].map(([label, value, tip]) => ({ label, value, tip })),
+        metrics: [['Leads', a.t.leads.toLocaleString('en-US')], ['Conversions', a.t.conv.toLocaleString('en-US')], ['Revenue', money(a.t.rev)], ['CPL', fmtKpi('CPL', kpiOf('CPL', a.t))], ['CPA', fmtKpi('CPA', kpiOf('CPA', a.t))], ['ROAS', fmtKpi('ROAS', kpiOf('ROAS', a.t))]].map(([label, value]) => ({ label, value })),
         kpis: ['CPL', 'CPA', 'ROAS'].map((x) => ({ label: x, pressed: String(x === k), cls: x === k ? 'on' : '', pick: () => this.setState({ chartKpi: x, hover: null }) })), chartTitle: `Monthly ${k}`,
-        chartNote: own ? '' : `No goal is set for ${k}. The dashed line is its ${a.period}-month benchmark.`, w: { badge: w.badge, read: w.read, facts: [['Current Week', now.dataIssue ? 'No data' : fmtKpi(w.kpi, w.cur)], ['Benchmark', fmtKpi(w.kpi, w.bench)], ['Normal Range', `${fmtKpi(w.kpi, w.lo)} to ${fmtKpi(w.kpi, w.hi)}`], ['Eight-Week Trend', w.trend]].map(([label, value]) => ({ label, value })), title: `Weekly ${w.kpi}` },
-        updates: this.log().filter((u) => u.client === a.id).map((u) => this.updateRow(u)), entries: a.manual.map((m) => ({ text: `${m.metric}: ${['Spend', 'Revenue'].includes(m.metric) ? money(m.value) : m.value}`, sub: `${m.platform}, ${day(m.date)}. ${m.note}` })), hasEntries: a.manual.length > 0 };
+        chartNote: [now.dataIssue ? 'Full months only.' : 'Hollow point: December to date.', own ? '' : `No ${k} goal set.`].filter(Boolean).join(' '),
+        w: { badge: w.badge, line: now.dataIssue ? 'Recent weeks appear once the source syncs.' : `This week ${fmtKpi(w.kpi, w.cur)}. Normal range (shaded) ${fmtKpi(w.kpi, w.lo)} to ${fmtKpi(w.kpi, w.hi)}. ${w.trend}.`, title: `Weekly ${w.kpi}` },
+        updates: this.log().filter((u) => u.client === a.id).map((u) => this.updateRow(u)), entries: a.manual.map((m) => ({ text: `${m.metric}: ${['Spend', 'Revenue'].includes(m.metric) ? money(m.value) : m.value}`, sub: `${m.platform}, ${day(m.date)}. ${m.note}` })), hasEntries: a.manual.length > 0, noEntries: !a.manual.length };
       view.charts = { month: this.chart('month', k, points, [...(own ? [{ name: 'Goal', v: a.goal }] : []), { name: 'Benchmark', v: bk }]), week: this.chart('week', w.kpi, wpts, [{ name: 'Benchmark', v: w.bench }], [w.lo, w.hi]) };
-      tbl = this.table('Channel Breakdown', [['Platform', 'w120'], ['Spend', 'num'], ['Leads', 'num'], ['Conversions', 'num'], ['Revenue', 'num'], [a.kpi, 'num'], ['Goal', 'num'], ['Benchmark', 'num'], ['Status', 'w190'], ['Source', 'w120']], a.rows.map((r) => ({ cells: [t(r.platform), num(money(r.spend)), num(r.leads.toLocaleString('en-US')), num(r.conv.toLocaleString('en-US')), num(money(r.rev)), num(goalText(a, r.actual)), num(goalText(a, r.goal)), num(goalText(a, r.bench)), b(PERF[r.perf]), b(SYNC[r.sync.status])] })));
+      tbl = this.table('Channel Breakdown', [['Platform', 'w120'], ['Spend', 'num'], ['Leads', 'num'], ['Conversions', 'num'], ['Revenue', 'num'], [a.kpi, 'num'], ['Goal', 'num'], ['Benchmark', 'num'], ['Status', 'w140']], a.rows.map((r) => ({ cells: [t(r.platform), num(money(r.spend)), num(r.leads.toLocaleString('en-US')), num(r.conv.toLocaleString('en-US')), num(money(r.rev)), num(goalText(a, r.actual)), num(goalText(a, r.goal)), num(goalText(a, r.bench)), b(PERF[r.perf])] })));
     }
 
     /* ---------- Modal ---------- */
@@ -935,6 +986,7 @@ class Component extends DCLogic {
       const sel = (k, label, xs, half) => ({ id: 'f-' + k, label, select: true, options: opt(xs), value: f[k], set: this.edit(k), cls: half ? 'half' : '' }), inp = (k, label, kind, ph, half) => ({ id: 'f-' + k, label, input: kind !== 'area', area: kind === 'area', type: kind, placeholder: ph || '', value: f[k], set: this.edit(k), cls: half ? 'half' : '' });
       if (type === 'update') modal = { title: 'Add Update', desc: 'Log what changed and what happens next. The newest update shows on the dashboard.', save: 'Save Update', fields: [sel('client', 'Client', names), inp('date', 'Date', 'date', '', 1), sel('who', 'Team Member', TEAM, 1), sel('type', 'Update Type', ['Optimization', 'Budget', 'Performance', 'Creative', 'Data', 'Strategy'], 1), sel('status', 'Follow-up Status', Object.keys(FOLLOW), 1), inp('text', 'Update', 'area', 'What changed?'), inp('action', 'Optimization Action', 'area', 'What are we doing about it?')] };
       if (type === 'manual') modal = { title: 'Add Manual Data', desc: 'Use this when a metric is not available automatically. The value is added to December totals and labeled Manual.', save: 'Save Data', fields: [sel('client', 'Client', names), sel('platform', 'Platform', base.ch.some((x) => x[0] === f.platform) ? base.ch.map((x) => x[0]) : [f.platform, ...base.ch.map((x) => x[0])], 1), inp('date', 'Date', 'date', '', 1), sel('metric', 'Metric', ['Spend', 'Leads', 'Conversions', 'Revenue'], 1), inp('value', 'Value', 'number', '0', 1), inp('note', 'Note', 'text', 'Where did this number come from?')] };
+      if (type === 'client') modal = { title: 'Client Settings', desc: base.name, save: 'Save Settings', fields: [inp('industry', 'Industry', 'text', '', 1), sel('lead', 'Account Lead', TEAM, 1)] };
       if (type === 'goal') {
         const bench = benchOf(f.kpi, base.months, +f.period), g = parseFloat(f.goal), a = this.account(base), actual = kpiOf(f.kpi, a.mtd), up = higherWins(f.kpi);
         modal = { title: 'Edit Goal', desc: base.name, save: 'Save Goal', fields: [{ ...sel('kpi', 'KPI', ['CPL', 'CPA', 'ROAS'], 1), set: (e) => { const kpi = e.target.value; this.setState((st) => ({ modal: { ...st.modal, error: '', form: { ...st.modal.form, kpi, goal: String(roundKpi(kpi, benchOf(kpi, base.months, +st.modal.form.period) * (kpi === 'ROAS' ? 1.1 : 0.9))) } } })); } }, sel('period', 'Historical Period', [['6', '6 Months'], ['12', '12 Months']], 1), sel('source', 'Goal Source', ['Client Provided', 'Internal Goal'], 1), inp('goal', `Goal (${f.kpi})`, 'number', '', 1)],
