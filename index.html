@@ -877,10 +877,10 @@ class Component extends DCLogic {
       view.seeMore = toClients({ 'clients.health': 'review' });
       view.scenarios = SCENARIOS.map(([letter, label, id]) => ({ letter, label, name: CLIENTS.find((c) => c.id === id).name, open: this.open(id) }));
       const rows = [...all].sort((a, c) => order.indexOf(a.health) - order.indexOf(c.health)).slice(0, 5);
-      count = `Showing 5 of ${all.length}. Scroll sideways for all columns.`;
+      count = `Showing 5 of ${all.length}. Most urgent first.`;
       view.seeAll = toClients({});
-      tbl = this.table('Account Health by Client', [['Client', 'w170'], ['Overall Health', 'w230'], ['Budget Status', 'w120'], ['Spend', 'num'], ['Monthly Budget', 'num'], ['Budget %', 'num w110', 'The tick marks how much of the month has passed'], 'Primary KPI', ['Actual', 'num'], ['Goal', 'num'], ['Benchmark', 'num'], ['Performance Status', 'w190'], ['Last Data Refresh', 'w130'], ['Latest Update', 'w340'], 'Action'],
-        rows.map((a) => ({ go: this.open(a.id), cells: [link(a, a.rows.map((r) => r.platform.replace(' Ads', '')).join(', ')), b(HEALTH[a.health], a.reasons[0]), b(a.pace.badge), num(money(a.mtd.spend)), num(money(a.budget)), bar(a.pace), t(a.kpi), num(goalText(a, a.actual)), num(goalText(a, a.goal), a.source === 'Internal Goal' ? 'Internal' : ''), num(goalText(a, a.bench)), b(PERF[a.perf]), t(a.refresh, a.dataIssue ? '4 days old' : ''), t(a.latest ? a.latest.text : 'No updates yet', a.latest ? `${a.latest.who}, ${day(a.latest.date)}` : '', 'clip'), act('Review', this.open(a.id))] })));
+      tbl = this.table('Account Health by Client', ['Client', ['Budget Status', 'w120'], ['Spend', 'num'], ['Monthly Budget', 'num'], ['Budget %', 'num w110', 'The tick marks how much of the month has passed'], ['Actual', 'num'], ['Goal', 'num'], ['Benchmark', 'num'], 'Last Data Refresh', 'Action'],
+        rows.map((a) => ({ go: this.open(a.id), cells: [link(a, a.rows.map((r) => r.platform.replace(' Ads', '')).join(', ')), b(a.pace.badge), num(money(a.mtd.spend)), num(money(a.budget)), bar(a.pace), num(goalText(a, a.actual), a.kpi), num(goalText(a, a.goal), a.source === 'Internal Goal' ? 'Internal' : ''), num(goalText(a, a.bench)), t(a.refresh, a.dataIssue ? '4 days old' : ''), act('Review', this.open(a.id))] })));
     }
     if (v === 'clients') {
       filters = [fPlat(), { ...this.filter('health', 'Account Health', [['review', 'Accounts to Review'], ...order.map((k) => [k, HEALTH[k].label])]), cls: 'wide' }, this.filter('budget', 'Budget Status', ['On Track', 'Overpacing', 'Underpacing', 'Unverified', ['issue', 'Any Budget Issue']]), this.filter('perf', 'Performance', perfNames), this.filter('source', 'Goal Source', ['Client Provided', 'Internal Goal'])];
