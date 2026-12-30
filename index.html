@@ -49,9 +49,6 @@ html, body { margin: 0; min-height: 100%; background: #fff; }
 .nav-item svg { flex: none; }
 .nav-text { flex: 1; min-width: 0; }
 .nav-count { min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--line-2); color: var(--ink-2); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
-.side-foot { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
-.side-note { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 12px; color: var(--ink-3); }
-.side-note strong { display: block; font-weight: 600; color: var(--ink); }
 .app .menu-btn { display: none; }
 
 /* Top bar and page */
@@ -111,10 +108,6 @@ li.alert:first-child { border-top: 0; }
 .lnk { border: 0; background: none; padding: 0; text-align: left; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
 .app .lnk { color: var(--ink); font-weight: 500; }
 .lnk:hover { text-decoration-color: currentColor; }
-.scen { display: flex; flex-wrap: wrap; gap: 8px; }
-.scen button { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 6px; border: 1px solid var(--line-2); border-radius: 8px; background: #fff; font-size: 13px; color: var(--ink-2); }
-.scen button:hover { background: var(--subtle); }
-.scen b { width: 20px; height: 20px; border-radius: 5px; background: var(--hover); color: var(--ink-3); font-size: 11px; font-weight: 600; line-height: 20px; text-align: center; }
 
 /* Filters and form controls */
 .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
@@ -221,6 +214,19 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
 .lim { position: absolute; bottom: 0; font-size: 12px; color: var(--muted); white-space: nowrap; }
 .lim.l { padding-right: 5px; } .lim.r { padding-left: 5px; }
 .rules { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
+/* Performance Framework */
+.fw-pick { gap: 8px; }
+.fw-pick .ctl { width: auto; max-width: 220px; }
+.fw-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 40px; padding: 20px; align-items: start; }
+.fw-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.fw-facts > div { display: flex; flex-direction: column; min-width: 0; }
+.fw-facts dt { font-size: 12px; color: var(--muted); }
+.fw-facts dd { font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.zl { display: flex; align-items: center; gap: 6px; }
+.zl + .zl { margin-top: 2px; }
+.tracked { display: flex; flex-direction: column; border-top: 1px solid var(--line-3); }
+.tracked li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; font-size: 13px; color: var(--ink-2); }
+.tracked b { font-weight: 600; color: var(--ink); margin-right: 4px; }
 
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; height: auto; }
@@ -243,8 +249,6 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
 .dialog.wide { width: 680px; }
 .app .dialog h2 { font-size: 18px; }
 .map { display: flex; flex-direction: column; gap: 8px; }
-.map-head, .map-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 168px; gap: 10px; align-items: center; }
-.map-head { font-size: 12px; font-weight: 500; color: var(--muted); }
 .map-name { font-size: 13px; font-weight: 500; }
 .alloc-head, .alloc-row { display: grid; grid-template-columns: 108px 88px minmax(0, 1fr) 44px 124px; gap: 10px; align-items: center; }
 .alloc-head { font-size: 12px; font-weight: 500; color: var(--muted); }
@@ -268,15 +272,14 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
 @media (max-width: 1400px) { .kpis.six .kpi-label { flex-basis: 100%; } .kpis.six .kpi { padding: 12px 16px; } }
 @media (max-width: 1080px) {
   .kpis.six { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  .two { grid-template-columns: minmax(0, 1fr); }
+  .two, .fw-body { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 820px) {
   .side { max-width: none; flex-basis: 100%; border-right: 0; padding: 0 16px; }
   .side-top { margin: 0 -16px; padding: 0 16px; min-height: 56px; }
   .app .menu-btn { display: block; margin-left: auto; height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 8px; background: #fff; font-size: 13px; font-weight: 500; }
-  .nav, .side-foot { display: none; }
+  .nav { display: none; }
   .open .nav { display: flex; padding: 12px 0; }
-  .open .side-foot { display: flex; padding: 4px 0 16px; }
   .open { border-bottom: 1px solid var(--line); }
   .app .nav-item { min-height: 44px; }
   .topbar { padding: 10px 16px; }
@@ -292,12 +295,10 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
   .app .filters .ctl { max-width: none; }
   .form .half { grid-column: span 2; }
   .perms { grid-template-columns: minmax(0, 1fr); }
-  .map-head, .alloc-head, .alloc-row .num { display: none; }
+  .alloc-head, .alloc-row .num { display: none; }
   .alloc-row { grid-template-columns: minmax(0, 1fr) auto; }
   .alloc-row .map-name { grid-column: span 2; }
   .sum dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .map-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  .map-name { grid-column: span 2; }
   .tabs button { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .app * { transition: none !important; } }
@@ -316,8 +317,6 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
 <aside class="side {{ menuCls }}">
   <div class="side-top"><span class="mark" aria-hidden="true">PB</span><div><div class="brand">Performance Benchmarks</div><div class="brand-sub">Paid media team</div></div><button type="button" class="menu-btn" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}">Menu</button></div>
   <nav class="nav" aria-label="Main"><div class="nav-group"><div class="nav-label">Overview</div><button type="button" class="nav-item {{ nav.dashboard.cls }}" aria-current="{{ nav.dashboard.current }}" onClick="{{ nav.dashboard.go }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span class="nav-text">Account Overview</span><sc-if value="{{ reviewCount }}" hint-placeholder-val="{{ false }}"><span class="nav-count" title="Accounts that need review">{{ reviewCount }}</span></sc-if></button></div><div class="nav-group"><div class="nav-label">Management</div><button type="button" class="nav-item {{ nav.clients.cls }}" aria-current="{{ nav.clients.current }}" onClick="{{ nav.clients.go }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="nav-text">Clients</span></button><button type="button" class="nav-item {{ nav.budget.cls }}" aria-current="{{ nav.budget.current }}" onClick="{{ nav.budget.go }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path><path d="M6 15h4"></path></svg><span class="nav-text">Budget Tracking</span></button><button type="button" class="nav-item {{ nav.performance.cls }}" aria-current="{{ nav.performance.current }}" onClick="{{ nav.performance.go }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg><span class="nav-text">Performance Tracking</span></button><button type="button" class="nav-item {{ nav.benchmarks.cls }}" aria-current="{{ nav.benchmarks.current }}" onClick="{{ nav.benchmarks.go }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><span class="nav-text">Benchmarks &amp; Goals</span></button><button type="button" class="nav-item {{ nav.updates.cls }}" aria-current="{{ nav.updates.current }}" onClick="{{ nav.updates.go }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span class="nav-text">Team Updates</span></button></div><div class="nav-group"><div class="nav-label">System</div><button type="button" class="nav-item {{ nav.integrations.cls }}" aria-current="{{ nav.integrations.current }}" onClick="{{ nav.integrations.go }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0"></path><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg><span class="nav-text">Data Integrations</span></button><button type="button" class="nav-item {{ nav.settings.cls }}" aria-current="{{ nav.settings.current }}" onClick="{{ nav.settings.go }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7"></path><path d="M10 4H3"></path><path d="M21 12h-9"></path><path d="M8 12H3"></path><path d="M21 20h-5"></path><path d="M12 20H3"></path><path d="M14 2v4"></path><path d="M8 10v4"></path><path d="M16 18v4"></path></svg><span class="nav-text">Settings</span></button></div></nav>
-  <div class="side-foot"><label class="fld role">Viewing As<select class="ctl" value="{{ viewer.value }}" onChange="{{ viewer.set }}" aria-label="Viewing as"><sc-for list="{{ viewer.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label>
-  <div class="side-note"><strong>Parallel run</strong>Existing spreadsheets stay live while data and calculations are validated.</div></div>
 </aside>
 
 <div class="shell">
@@ -325,7 +324,6 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
   <sc-if value="{{ notClient }}" hint-placeholder-val="{{ false }}"><div class="grow"><h1>{{ title }}</h1><p class="muted">{{ subtitle }}</p></div></sc-if>
   <sc-if value="{{ is.client }}" hint-placeholder-val="{{ false }}"><div class="grow"><button type="button" class="lnk cv-back" onClick="{{ c.back }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back to Account Overview</button></div></sc-if>
   <div class="row"><span class="muted small">Demo data through Dec 20, 2026</span>
-  <sc-if value="{{ is.clients }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ can.addClient }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ addClient }}">+ Add Client</button></sc-if></sc-if>
   <sc-if value="{{ is.integrations }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ can.manual }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ addManual }}">Add Manual Data</button></sc-if></sc-if></div>
 </header>
 <main class="main" key="{{ viewKey }}">
@@ -346,17 +344,26 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
 </sc-if>
 
 <sc-if value="{{ is.benchmarks }}" hint-placeholder-val="{{ false }}">
-<section class="three"><sc-for list="{{ examples }}" as="x" hint-placeholder-count="4"><article class="card stack">
-  <div><div class="row between"><h2>{{ x.title }}</h2><span class="muted small">{{ x.dir }}</span></div></div>
-  <div><div class="scale" role="img" aria-label="{{ x.alt }}"><div class="zones"><i class="{{ x.t1 }}" style="width: {{ x.z1 }}%"></i><i class="warn" style="width: {{ x.z2 }}%"></i><i class="{{ x.t3 }}" style="width: {{ x.z3 }}%"></i></div><sc-if value="{{ x.has }}" hint-placeholder-val="{{ false }}"><span class="pin" style="left: {{ x.x }}%">{{ x.actual }}</span></sc-if><span class="lim l" style="right: {{ x.aRight }}%">{{ x.aLabel }}</span><span class="lim r" style="left: {{ x.bLeft }}%">{{ x.bLabel }}</span></div></div>
-  <div class="rules"><span class="row" style="gap: 6px"><i class="dot good"></i><b style="font-weight: 600">Goal Met</b></span><span>{{ x.green }}</span><span class="row" style="gap: 6px"><i class="dot warn"></i><b style="font-weight: 600">Short of Goal</b></span><span>{{ x.yellow }}</span><span class="row" style="gap: 6px"><i class="dot bad"></i><b style="font-weight: 600">Underperforming</b></span><span>{{ x.red }}</span></div>
-</article></sc-for></section>
+<section class="card flush">
+  <div class="card-head"><div class="grow"><h2>Performance Framework</h2><p class="muted">Green, yellow and red come from each client's own goal and benchmark. Change either one and the ranges move with it.</p></div>
+  <div class="row fw-pick"><select class="ctl" value="{{ fw.client.value }}" onChange="{{ fw.client.set }}" aria-label="Framework client"><sc-for list="{{ fw.client.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select><select class="ctl" value="{{ fw.kpi.value }}" onChange="{{ fw.kpi.set }}" aria-label="Framework KPI"><sc-for list="{{ fw.kpi.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select><sc-if value="{{ can.goals }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ fw.edit }}">{{ fw.editLabel }}</button></sc-if></div></div>
+  <sc-if value="{{ fw.set }}" hint-placeholder-val="{{ false }}"><div class="fw-body">
+    <div class="stack"><div class="row between"><div class="row" style="gap: 10px"><h3>{{ fw.title }}</h3><span class="bdg {{ fw.badge.tone }}">{{ fw.badge.label }}</span></div><span class="muted small">{{ fw.dir }}</span></div>
+    <div><div class="scale" role="img" aria-label="{{ fw.scale.alt }}"><div class="zones"><i class="{{ fw.scale.t1 }}" style="width: {{ fw.scale.z1 }}%"></i><i class="warn" style="width: {{ fw.scale.z2 }}%"></i><i class="{{ fw.scale.t3 }}" style="width: {{ fw.scale.z3 }}%"></i></div><sc-if value="{{ fw.scale.has }}" hint-placeholder-val="{{ false }}"><span class="pin" style="left: {{ fw.scale.x }}%">{{ fw.scale.actual }}</span></sc-if><span class="lim l" style="right: {{ fw.scale.aRight }}%">{{ fw.scale.aLabel }}</span><span class="lim r" style="left: {{ fw.scale.bLeft }}%">{{ fw.scale.bLabel }}</span></div></div>
+    <div class="rules"><span class="row" style="gap: 6px"><i class="dot good"></i><b style="font-weight: 600">Goal Met</b></span><span>{{ fw.green }}</span><span class="row" style="gap: 6px"><i class="dot warn"></i><b style="font-weight: 600">Short of Goal</b></span><span>{{ fw.yellow }}</span><span class="row" style="gap: 6px"><i class="dot bad"></i><b style="font-weight: 600">Underperforming</b></span><span>{{ fw.red }}</span></div></div>
+    <dl class="fw-facts"><sc-for list="{{ fw.facts }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd><span class="muted small">{{ k.sub }}</span></div></sc-for></dl>
+  </div><p class="note">{{ fw.note }}</p></sc-if>
+  <sc-if value="{{ fw.unset }}" hint-placeholder-val="{{ false }}"><p class="empty">{{ fw.none }}</p></sc-if>
+</section>
 <section class="card"><details><summary>How goals and benchmarks are set</summary><div class="stack" style="padding-top: 12px; max-width: 720px">
   <p>The historical benchmark is total spend divided by total results over the last 6 or 12 full months. Six months is the default. Use 12 for seasonal or low-volume accounts.</p>
   <p>Once set, the benchmark and goal are locked for three months, so the yardstick does not move as new data arrives. The table shows who set each one and when it is next reviewed.</p>
   <p>When a client provides a goal, that goal is used. When they do not, the internal goal starts at 10% better than the benchmark. 10% to 15% is recommended, and anything above 20% is flagged as a stretch target.</p>
-  <p>CPL and CPA are better when lower. ROAS is better when higher, so its green and red sides swap.</p>
-  <p>Each account has its own normal weekly range, taken from its weekly history. New accounts start at ±7%.</p>
+  <p>CPL and CPA are better when lower. ROAS and Leads are better when higher, so their green and red sides swap. Leads is a monthly count, so month-to-date leads are projected to a full month first.</p>
+  <p>Green means the goal is met. Yellow means short of the goal but still better than the benchmark. Red means worse than the benchmark. The ranges are worked out again every time a goal or benchmark changes.</p>
+  <p>A manual benchmark can replace the historical one when the history does not fit, for example after a one-off promotion. It needs a reason, and the historical benchmark stays on record next to it.</p>
+  <p>Each client has one primary KPI that sets its account status. Other KPIs can be tracked next to it with their own goal and benchmark.</p>
+  <p>Each account has its own normal weekly range, taken from its weekly history and measured around the historical benchmark. New accounts start at ±7%.</p>
 </div></details></section>
 </sc-if>
 
@@ -377,9 +384,9 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
 </sc-if>
 
 <sc-if value="{{ is.settings }}" hint-placeholder-val="{{ false }}">
-<section class="card flush"><div class="card-head"><div class="grow"><h2>Team &amp; Permissions</h2><p class="muted">Preview anyone's access with Viewing As in the sidebar. In the live tool, access comes from each person's login.</p></div><sc-if value="{{ can.team }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ invite }}">Invite Team Member</button></sc-if></div><div class="scroll"><table class="t {{ team.cls }}" aria-label="{{ team.caption }}">
+<section class="card flush"><div class="card-head"><div class="grow"><h2>Team &amp; Permissions</h2><p class="muted">Each person's access comes from the permissions set here. This demo is shown as the Admin.</p></div><sc-if value="{{ can.team }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ invite }}">Invite Team Member</button></sc-if></div><div class="scroll"><table class="t {{ team.cls }}" aria-label="{{ team.caption }}">
 <thead><tr><sc-for list="{{ team.cols }}" as="col" hint-placeholder-count="8"><th scope="col" class="{{ col.cls }}" title="{{ col.tip }}">{{ col.t }}</th></sc-for></tr></thead>
-<tbody><sc-for list="{{ team.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}">{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#eef0f3"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ r.head.fn }}">{{ r.head.act }}</button></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}">{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#eef0f3"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ c.fn }}">{{ c.act }}</button></sc-if></td></sc-for></tr></sc-for></tbody>
+<tbody><sc-for list="{{ team.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}">{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#eef0f3"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.zones }}" hint-placeholder-val="{{ false }}"><span class="zl"><i class="dot good"></i>{{ r.head.zones.green }}</span><span class="zl"><i class="dot bad"></i>{{ r.head.zones.red }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ r.head.fn }}">{{ r.head.act }}</button></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}">{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#eef0f3"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.zones }}" hint-placeholder-val="{{ false }}"><span class="zl"><i class="dot good"></i>{{ c.zones.green }}</span><span class="zl"><i class="dot bad"></i>{{ c.zones.red }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ c.fn }}">{{ c.act }}</button></sc-if></td></sc-for></tr></sc-for></tbody>
 </table></div><sc-if value="{{ team.none }}" hint-placeholder-val="{{ false }}"><p class="empty">{{ team.empty }}</p></sc-if></section>
 </sc-if>
 
@@ -399,20 +406,17 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
   <div class="card-head"><h2>{{ tbl.caption }}</h2><div class="row"><sc-if value="{{ count }}" hint-placeholder-val="{{ false }}"><span class="muted small">{{ count }}</span></sc-if><sc-if value="{{ is.dashboard }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ seeAll }}">See All Clients</button></sc-if></div></div>
   <div class="scroll"><table class="t {{ tbl.cls }}" aria-label="{{ tbl.caption }}">
 <thead><tr><sc-for list="{{ tbl.cols }}" as="col" hint-placeholder-count="8"><th scope="col" class="{{ col.cls }}" title="{{ col.tip }}">{{ col.t }}</th></sc-for></tr></thead>
-<tbody><sc-for list="{{ tbl.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}">{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#eef0f3"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ r.head.fn }}">{{ r.head.act }}</button></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}">{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#eef0f3"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ c.fn }}">{{ c.act }}</button></sc-if></td></sc-for></tr></sc-for></tbody>
+<tbody><sc-for list="{{ tbl.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}">{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#eef0f3"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.zones }}" hint-placeholder-val="{{ false }}"><span class="zl"><i class="dot good"></i>{{ r.head.zones.green }}</span><span class="zl"><i class="dot bad"></i>{{ r.head.zones.red }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ r.head.fn }}">{{ r.head.act }}</button></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}">{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#eef0f3"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.zones }}" hint-placeholder-val="{{ false }}"><span class="zl"><i class="dot good"></i>{{ c.zones.green }}</span><span class="zl"><i class="dot bad"></i>{{ c.zones.red }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ c.fn }}">{{ c.act }}</button></sc-if></td></sc-for></tr></sc-for></tbody>
 </table></div><sc-if value="{{ tbl.none }}" hint-placeholder-val="{{ false }}"><p class="empty">{{ tbl.empty }}</p></sc-if>
   <sc-if value="{{ note }}" hint-placeholder-val="{{ false }}"><p class="note">{{ note }}</p></sc-if>
   <sc-if value="{{ is.integrations }}" hint-placeholder-val="{{ false }}"><p class="note">Windsor.ai is the proposed primary advertising data integration layer. Metric availability is subject to Windsor.ai platform support and account configuration.</p></sc-if>
 </section>
 </sc-if>
-<sc-if value="{{ is.dashboard }}" hint-placeholder-val="{{ false }}">
-<section class="row"><h3>Demo Scenarios</h3><div class="scen"><sc-for list="{{ scenarios }}" as="x" hint-placeholder-count="4"><button type="button" title="{{ x.name }}" onClick="{{ x.open }}"><b>{{ x.letter }}</b>{{ x.label }}</button></sc-for></div></section>
-</sc-if>
 
 <sc-if value="{{ is.integrations }}" hint-placeholder-val="{{ false }}">
 <section class="card flush"><div class="card-head"><div class="grow"><h2>Manually Entered Data</h2><p class="muted">For metrics that are not available automatically. Every entry keeps a Manual label.</p></div><sc-if value="{{ can.manual }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ addManual }}">Add Manual Data</button></sc-if></div><div class="scroll"><table class="t {{ manual.cls }}" aria-label="{{ manual.caption }}">
 <thead><tr><sc-for list="{{ manual.cols }}" as="col" hint-placeholder-count="8"><th scope="col" class="{{ col.cls }}" title="{{ col.tip }}">{{ col.t }}</th></sc-for></tr></thead>
-<tbody><sc-for list="{{ manual.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}">{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#eef0f3"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ r.head.fn }}">{{ r.head.act }}</button></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}">{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#eef0f3"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ c.fn }}">{{ c.act }}</button></sc-if></td></sc-for></tr></sc-for></tbody>
+<tbody><sc-for list="{{ manual.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}">{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#eef0f3"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.zones }}" hint-placeholder-val="{{ false }}"><span class="zl"><i class="dot good"></i>{{ r.head.zones.green }}</span><span class="zl"><i class="dot bad"></i>{{ r.head.zones.red }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ r.head.fn }}">{{ r.head.act }}</button></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}">{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#eef0f3"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.zones }}" hint-placeholder-val="{{ false }}"><span class="zl"><i class="dot good"></i>{{ c.zones.green }}</span><span class="zl"><i class="dot bad"></i>{{ c.zones.red }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ c.fn }}">{{ c.act }}</button></sc-if></td></sc-for></tr></sc-for></tbody>
 </table></div><sc-if value="{{ manual.none }}" hint-placeholder-val="{{ false }}"><p class="empty">{{ manual.empty }}</p></sc-if></section>
 </sc-if>
 <sc-if value="{{ is.updates }}" hint-placeholder-val="{{ false }}">
@@ -440,6 +444,7 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
   <dl class="trio"><sc-for list="{{ c.goal }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl>
   <div class="cv-visual"><div class="scale" role="img" aria-label="{{ c.scale.alt }}"><div class="zones"><i class="{{ c.scale.t1 }}" style="width: {{ c.scale.z1 }}%"></i><i class="warn" style="width: {{ c.scale.z2 }}%"></i><i class="{{ c.scale.t3 }}" style="width: {{ c.scale.z3 }}%"></i></div><sc-if value="{{ c.scale.has }}" hint-placeholder-val="{{ false }}"><span class="pin" style="left: {{ c.scale.x }}%">Actual</span></sc-if><span class="lim l" style="right: {{ c.scale.aRight }}%">{{ c.scale.aName }}</span><span class="lim r" style="left: {{ c.scale.bLeft }}%">{{ c.scale.bName }}</span></div></div>
   <dl class="trio sm"><sc-for list="{{ c.versus }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}<sc-if value="{{ k.tip }}" hint-placeholder-val="{{ false }}"><span class="tipper "><button type="button" aria-label="Goal source: {{ k.tip }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"></circle><path d="M8 7.4v3.4M8 5v.1"></path></svg></button><span class="tiptext" aria-hidden="true">{{ k.tip }}</span></span></sc-if></dd></div></sc-for></dl>
+  <sc-if value="{{ c.hasTracked }}" hint-placeholder-val="{{ false }}"><ul class="tracked"><sc-for list="{{ c.tracked }}" as="o" hint-placeholder-count="4"><li><span><b>{{ o.kpi }}</b> {{ o.line }}</span><span class="bdg {{ o.badge.tone }}">{{ o.badge.label }}</span></li></sc-for></ul></sc-if>
   <p class="cv-note">{{ c.lockLine }}</p>
 </section>
 </div>
@@ -448,7 +453,7 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
   <dl class="cv-strip"><sc-for list="{{ c.metrics }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl>
   <div class="scroll"><table class="t {{ tbl.cls }}" aria-label="{{ tbl.caption }}">
 <thead><tr><sc-for list="{{ tbl.cols }}" as="col" hint-placeholder-count="8"><th scope="col" class="{{ col.cls }}" title="{{ col.tip }}">{{ col.t }}</th></sc-for></tr></thead>
-<tbody><sc-for list="{{ tbl.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}">{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#eef0f3"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ r.head.fn }}">{{ r.head.act }}</button></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}">{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#eef0f3"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ c.fn }}">{{ c.act }}</button></sc-if></td></sc-for></tr></sc-for></tbody>
+<tbody><sc-for list="{{ tbl.rows }}" as="r" hint-placeholder-count="8"><tr class="{{ r.cls }}" onClick="{{ r.go }}"><td class="{{ r.head.cls }}"><sc-if value="{{ r.head.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ r.head.fn }}">{{ r.head.link }}</button></sc-if><sc-if value="{{ r.head.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ r.head.badge.tone }}">{{ r.head.badge.label }}</span></sc-if><sc-if value="{{ r.head.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ r.head.spark.alt }}"><rect x="0" y="{{ r.head.spark.by }}" width="106" height="{{ r.head.spark.bh }}" fill="#eef0f3"></rect><path d="{{ r.head.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ r.head.spark.cx }}" cy="{{ r.head.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ r.head.v }}" hint-placeholder-val="{{ false }}"><span>{{ r.head.v }}</span></sc-if><sc-if value="{{ r.head.zones }}" hint-placeholder-val="{{ false }}"><span class="zl"><i class="dot good"></i>{{ r.head.zones.green }}</span><span class="zl"><i class="dot bad"></i>{{ r.head.zones.red }}</span></sc-if><sc-if value="{{ r.head.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ r.head.tone }}" style="width: {{ r.head.bar }}%"></i><u style="left: {{ r.head.mark }}%"></u></span></sc-if><sc-if value="{{ r.head.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ r.head.sub }}</span></sc-if><sc-if value="{{ r.head.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ r.head.fn }}">{{ r.head.act }}</button></sc-if></td><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td class="{{ c.cls }}"><sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" onClick="{{ c.fn }}">{{ c.link }}</button></sc-if><sc-if value="{{ c.badge }}" hint-placeholder-val="{{ false }}"><span class="bdg {{ c.badge.tone }}">{{ c.badge.label }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg width="106" height="32" viewBox="0 0 106 32" role="img" aria-label="{{ c.spark.alt }}"><rect x="0" y="{{ c.spark.by }}" width="106" height="{{ c.spark.bh }}" fill="#eef0f3"></rect><path d="{{ c.spark.d }}" fill="none" stroke="#0091ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="{{ c.spark.cx }}" cy="{{ c.spark.cy }}" r="3.5" fill="#0091ff"></circle></svg></sc-if><sc-if value="{{ c.v }}" hint-placeholder-val="{{ false }}"><span>{{ c.v }}</span></sc-if><sc-if value="{{ c.zones }}" hint-placeholder-val="{{ false }}"><span class="zl"><i class="dot good"></i>{{ c.zones.green }}</span><span class="zl"><i class="dot bad"></i>{{ c.zones.red }}</span></sc-if><sc-if value="{{ c.bar }}" hint-placeholder-val="{{ false }}"><span class="bar"><i class="{{ c.tone }}" style="width: {{ c.bar }}%"></i><u style="left: {{ c.mark }}%"></u></span></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><span class="sub">{{ c.sub }}</span></sc-if><sc-if value="{{ c.act }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn secondary" onClick="{{ c.fn }}">{{ c.act }}</button></sc-if></td></sc-for></tr></sc-for></tbody>
 </table></div><sc-if value="{{ tbl.none }}" hint-placeholder-val="{{ false }}"><p class="empty">{{ tbl.empty }}</p></sc-if>
 </section>
 <div class="two">
@@ -494,25 +499,23 @@ select.ctl { appearance: none; padding-right: 30px; background-image: linear-gra
 <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
 <div class="veil"><section class="dialog {{ modal.cls }}" role="dialog" aria-modal="true" aria-labelledby="dlg-title" onKeyDown="{{ modal.keys }}">
   <div><h2 id="dlg-title">{{ modal.title }}</h2><p class="muted">{{ modal.desc }}</p></div>
-  <div class="form"><sc-for list="{{ modal.fields }}" as="f" hint-placeholder-count="4"><label class="fld {{ f.cls }}">{{ f.label }}<sc-if value="{{ f.select }}" hint-placeholder-val="{{ false }}"><select class="ctl" value="{{ f.value }}" onChange="{{ f.set }}" aria-label="{{ f.label }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></sc-if><sc-if value="{{ f.input }}" hint-placeholder-val="{{ false }}"><input class="ctl" type="{{ f.type }}" step="any" value="{{ f.value }}" placeholder="{{ f.placeholder }}" onChange="{{ f.set }}"></sc-if><sc-if value="{{ f.area }}" hint-placeholder-val="{{ false }}"><textarea class="ctl" rows="2" value="{{ f.value }}" placeholder="{{ f.placeholder }}" onChange="{{ f.set }}"></textarea></sc-if></label></sc-for></div>
-  <sc-if value="{{ modal.accounts }}" hint-placeholder-val="{{ false }}"><div class="map"><h3>Advertising Accounts</h3><div class="map-head"><span>Platform</span><span>Windsor.ai Account</span><span>{{ modal.budgetLabel }}</span></div>
-  <sc-for list="{{ modal.accounts }}" as="a" hint-placeholder-count="4"><div class="map-row"><span class="map-name">{{ a.platform }}</span><select class="ctl" value="{{ a.value }}" onChange="{{ a.set }}" aria-label="{{ a.platform }} account"><sc-for list="{{ a.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select><input class="ctl" type="number" min="0" step="any" aria-label="{{ a.platform }} monthly budget" value="{{ a.budget }}" placeholder="0" disabled="{{ a.off }}" onChange="{{ a.setBudget }}"></div></sc-for>
-  <p class="muted small">{{ modal.accountsNote }}</p></div></sc-if>
+  <div class="form"><sc-for list="{{ modal.fields }}" as="f" hint-placeholder-count="4"><label class="fld {{ f.cls }}">{{ f.label }}<sc-if value="{{ f.select }}" hint-placeholder-val="{{ false }}"><select class="ctl" value="{{ f.value }}" disabled="{{ f.off }}" onChange="{{ f.set }}" aria-label="{{ f.label }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></sc-if><sc-if value="{{ f.input }}" hint-placeholder-val="{{ false }}"><input class="ctl" type="{{ f.type }}" step="any" value="{{ f.value }}" placeholder="{{ f.placeholder }}" onChange="{{ f.set }}"></sc-if><sc-if value="{{ f.area }}" hint-placeholder-val="{{ false }}"><textarea class="ctl" rows="2" value="{{ f.value }}" placeholder="{{ f.placeholder }}" onChange="{{ f.set }}"></textarea></sc-if></label></sc-for></div>
   <sc-if value="{{ modal.alloc }}" hint-placeholder-val="{{ false }}"><div class="map"><h3>Platform Allocation</h3><div class="alloc-head"><span>Platform</span><span>Spend to Date</span><span>Monthly Budget ($)</span><span>Share</span><span>Pacing</span></div>
   <sc-for list="{{ modal.alloc }}" as="a" hint-placeholder-count="4"><div class="alloc-row"><span class="map-name">{{ a.platform }}</span><span class="num">{{ a.spend }}</span><input class="ctl" type="number" min="0" step="any" aria-label="{{ a.platform }} monthly budget" value="{{ a.value }}" onChange="{{ a.set }}"><span class="num">{{ a.share }}</span><span><span class="bdg {{ a.pace.tone }}">{{ a.pace.label }}</span></span></div></sc-for>
   <div class="info sum"><dl><sc-for list="{{ modal.summary }}" as="k" hint-placeholder-count="4"><div><dt>{{ k.label }}</dt><dd>{{ k.value }}</dd></div></sc-for></dl><div class="row" style="gap: 8px"><span>Pacing status</span><span class="bdg {{ modal.sumPace.tone }}">{{ modal.sumPace.label }}</span></div></div>
   <p class="muted small">{{ modal.allocNote }}</p></div></sc-if>
   <sc-if value="{{ modal.permGroups }}" hint-placeholder-val="{{ false }}"><div class="stack" style="gap: 10px"><h3>Permissions</h3><div class="perms"><sc-for list="{{ modal.permGroups }}" as="g" hint-placeholder-count="4"><fieldset><legend>{{ g.name }}</legend><sc-for list="{{ g.items }}" as="x" hint-placeholder-count="4"><label class="chk"><input type="checkbox" checked="{{ x.on }}" onChange="{{ x.toggle }}"><span>{{ x.label }}</span></label></sc-for></fieldset></sc-for></div><p class="muted small">{{ modal.permCount }}</p></div></sc-if>
   <sc-if value="{{ modal.hint }}" hint-placeholder-val="{{ false }}"><p class="info">{{ modal.hint }}</p></sc-if>
-  <sc-if value="{{ modal.goal }}" hint-placeholder-val="{{ false }}"><div class="info stack" style="gap: 10px"><div class="row between"><span>{{ modal.goal.period }}-month benchmark: <b>{{ modal.goal.bench }}</b></span><span>Current: <b>{{ modal.goal.actual }}</b></span></div>
+  <sc-if value="{{ modal.goal }}" hint-placeholder-val="{{ false }}"><div class="info stack" style="gap: 10px"><div class="row between"><span>Historical {{ modal.goal.period }}-month benchmark: <b>{{ modal.goal.hist }}</b></span><sc-if value="{{ modal.goal.manual }}" hint-placeholder-val="{{ false }}"><span>Benchmark in use: <b>{{ modal.goal.bench }}</b></span></sc-if><span>Current: <b>{{ modal.goal.actual }}</b></span></div>
   <sc-if value="{{ modal.goal.internal }}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 8px"><span>Recommended for internal goals:</span><sc-for list="{{ modal.goal.sug }}" as="x" hint-placeholder-count="4"><button type="button" class="btn secondary" onClick="{{ x.pick }}">{{ x.label }}</button></sc-for></div></sc-if>
   <sc-if value="{{ modal.goal.gap }}" hint-placeholder-val="{{ false }}"><p>{{ modal.goal.gap }}</p></sc-if>
   <sc-if value="{{ modal.goal.warn }}" hint-placeholder-val="{{ false }}"><p class="warnline">{{ modal.goal.warn }}</p></sc-if>
-  <sc-if value="{{ modal.goal.badge }}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 8px"><span>Status with this goal:</span><span class="bdg {{ modal.goal.badge.tone }}">{{ modal.goal.badge.label }}</span></div></sc-if></div>
+  <sc-if value="{{ modal.goal.rule }}" hint-placeholder-val="{{ false }}"><div class="rules" aria-label="Status ranges with these values"><span class="row" style="gap: 6px"><i class="dot good"></i><b style="font-weight: 600">Goal Met</b></span><span>{{ modal.goal.rule.green }}</span><span class="row" style="gap: 6px"><i class="dot warn"></i><b style="font-weight: 600">Short of Goal</b></span><span>{{ modal.goal.rule.yellow }}</span><span class="row" style="gap: 6px"><i class="dot bad"></i><b style="font-weight: 600">Underperforming</b></span><span>{{ modal.goal.rule.red }}</span></div></sc-if>
+  <sc-if value="{{ modal.goal.badge }}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 8px"><span>Status with these values:</span><span class="bdg {{ modal.goal.badge.tone }}">{{ modal.goal.badge.label }}</span><span class="muted small">{{ modal.goal.dir }}</span></div></sc-if></div>
   <p class="muted small">{{ modal.goal.lock }}</p></sc-if>
   <sc-if value="{{ modal.reset }}" hint-placeholder-val="{{ false }}"><div><button type="button" class="btn secondary" onClick="{{ modal.reset }}">Use Automatic Note</button></div></sc-if>
   <sc-if value="{{ modal.error }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ modal.error }}</p></sc-if>
-  <div class="row" style="justify-content: flex-end"><button type="button" class="btn secondary" onClick="{{ modal.close }}">Cancel</button><button type="button" class="btn primary" onClick="{{ modal.saveFn }}">{{ modal.save }}</button></div>
+  <div class="row" style="justify-content: flex-end"><sc-if value="{{ modal.remove }}" hint-placeholder-val="{{ false }}"><span class="grow"><button type="button" class="btn ghost" onClick="{{ modal.remove }}">Stop Tracking</button></span></sc-if><button type="button" class="btn secondary" onClick="{{ modal.close }}">Cancel</button><button type="button" class="btn primary" onClick="{{ modal.saveFn }}">{{ modal.save }}</button></div>
 </section></div>
 </sc-if>
 <div role="status"><sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast">{{ toast }}</div></sc-if></div>
@@ -670,7 +673,6 @@ const CLIENTS = [
     ch: [['LinkedIn Ads', 18000, 11700, 41, 1.2], ['Google Ads', 16000, 10338, 43, 0.85], ['StackAdapt', 6000, 3900, 15, 0.95]],
     hist: [320, 315, 312, 308, 305, 302, 300, 296, 292, 288, 284, 280], wk: [288, 284, 279, 282, 275, 240, 285] },
 ];
-const SCENARIOS = [['A', 'Healthy', 'greenfield'], ['B', 'Below Goal, Acceptable', 'northstar'], ['C', 'Underperforming', 'summit'], ['D', 'Overspending', 'atlas'], ['E', 'Underspending', 'harbor'], ['F', 'Data Problem', 'peak'], ['G', 'No Client Goal', 'brightpath']];
 const U = (client, date, who, type, text, action, status) => ({ client, date, who, type, text, action, status });
 const UPDATES = [
   U('atlas', '2026-12-21', 'Tom Becker', 'Budget', 'Reduced Meta Ads daily budget due to month-to-date overpacing.', 'Cap Meta at $145 a day and confirm any extra budget with the client.', 'In Progress'),
@@ -695,15 +697,18 @@ const MANUAL = [
 
 /* ---------- Calculations ---------- */
 const sum = (xs, f) => xs.reduce((t, x) => t + f(x), 0);
-const higherWins = (kpi) => kpi === 'ROAS';
-const roundKpi = (kpi, v) => (kpi === 'ROAS' || Math.abs(v) < 20 ? Math.round(v * 100) / 100 : Math.round(v));
-const kpiOf = (kpi, t) => {
-  const v = kpi === 'ROAS' ? t.rev / t.spend : t.spend / (kpi === 'CPL' ? t.leads : t.conv);
+const KPIS = ['CPL', 'CPA', 'ROAS', 'Leads'];
+/* CPL and CPA are better when lower. ROAS and Leads are better when higher. */
+const higherWins = (kpi) => kpi === 'ROAS' || kpi === 'Leads';
+const roundKpi = (kpi, v) => (kpi === 'Leads' ? Math.round(v) : kpi === 'ROAS' || Math.abs(v) < 20 ? Math.round(v * 100) / 100 : Math.round(v));
+/* Leads is a monthly count. span is how many months the totals cover, so a part month is projected to a full one. */
+const kpiOf = (kpi, t, span = 1) => {
+  const v = kpi === 'Leads' ? t.leads / span : kpi === 'ROAS' ? t.rev / t.spend : t.spend / (kpi === 'CPL' ? t.leads : t.conv);
   return isFinite(v) ? roundKpi(kpi, v) : null;
 };
 const asGood = (kpi, a, b) => (higherWins(kpi) ? a >= b : a <= b);
 const money = (v) => (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
-const fmtKpi = (kpi, v) => (v == null ? 'No data' : kpi === 'ROAS' ? v.toFixed(2) + 'x' : '$' + (v < 100 && v % 1 ? v.toFixed(2) : v.toLocaleString('en-US')));
+const fmtKpi = (kpi, v) => (v == null ? 'No data' : kpi === 'Leads' ? Math.round(v).toLocaleString('en-US') : kpi === 'ROAS' ? v.toFixed(2) + 'x' : '$' + (v < 100 && v % 1 ? v.toFixed(2) : v.toLocaleString('en-US')));
 const pct = (v, d = 0) => (v * 100).toFixed(d) + '%';
 const fullDay = (d) => (typeof d === 'string' ? new Date(d + 'T12:00:00') : d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 /* Benchmarks and goals stay locked for three months after they are set. */
@@ -747,23 +752,16 @@ function prep(c) {
   return c;
 }
 CLIENTS.forEach(prep);
-/* Benchmark: total spend divided by total results over the last n full months, so a low-volume month cannot skew it. */
-const benchOf = (kpi, months, n) => kpiOf(kpi, add(months.slice(-n)));
-
-/* Advertising accounts connected in Windsor.ai that are not mapped to a client yet (fictional). */
-const WINDSOR_IDS = ['418-552-9021', '730-118-4406', '265-903-7718', 'act_20418855', 'act_20977310', 'act_20533642', '508122640', '508977315', '508336421', '141-205-883', '141-730-266', '141-418-907', 'adv-48213', 'adv-51907', 'adv-46630'];
-const WINDSOR = Object.fromEntries(PLATFORMS.map((p, i) => [p, ['Cedar Ridge Dental', 'Lakeside Auto Group', 'Pinecrest Law'].map((n, j) => `${n} (${WINDSOR_IDS[i * 3 + j]})`)]));
-/* A new client has no real history in this demo, so one is generated around its goal:
-   benchmark about 11% worse than goal, current month slightly short of goal, budget on pace. */
-function makeClient(f, used) {
-  const up = f.kpi === 'ROAS', g = f.goal, bench = up ? g * 0.9 : g * 1.12, actual = up ? g * 0.97 : g * 1.04, rnd = (v) => (up ? Math.round(v * 100) / 100 : Math.max(1, Math.round(v)));
-  let id = f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'client';
-  while (CLIENTS.some((c) => c.id === id)) id += '-2';
-  return prep({ setOn: TODAY, setBy: f.by, id, name: f.name, industry: f.industry, lead: f.lead, kpi: f.kpi, source: f.source, goal: g, period: 6, cr: f.kpi === 'CPA' ? 0.25 : 0.3, aov: up ? 100 : f.kpi === 'CPA' ? 1200 : 900,
-    manualPlatforms: used.filter((p) => f.acc[p].account === 'manual'),
-    ch: used.map((p) => { const budget = parseFloat(f.acc[p].budget), spend = Math.round((budget * 0.645) / 10) * 10; return [p, budget, spend, up ? Math.round(spend * actual) : Math.max(1, Math.round(spend / actual)), 1]; }),
-    hist: [1.04, 1.03, 1.02, 1.03, 1.01, 1.02, 1.01, 1, 0.99, 1.01, 0.99, 1].map((m) => rnd(bench * m)), wk: [1.02, 1, 1.03, 0.99, 1.01, 0.99, 1.01].map((m) => rnd(actual * m)) });
-}
+/* Historical benchmark: total spend divided by total results over the last n full months, so a low-volume month cannot skew it.
+   For Leads it is the average number of leads per month. */
+const benchOf = (kpi, months, n) => kpiOf(kpi, add(months.slice(-n)), n);
+/* Goals and benchmarks: one entry per client and KPI. The primary KPI drives account status. Other KPIs are tracked next to it.
+   mode 'history' uses the calculated benchmark. mode 'manual' uses a value an authorized user entered, with a reason. */
+const target = (c, o) => ({ source: 'Client Provided', period: 6, mode: 'history', manual: null, reason: '', setOn: c.setOn, setBy: c.setBy, ...o });
+const TARGETS = Object.fromEntries(CLIENTS.map((c) => [c.id, { [c.kpi]: target(c, { goal: c.goal, source: c.source, period: c.period }) }]));
+const seed = (id, kpi, o) => { TARGETS[id][kpi] = target(CLIENTS.find((c) => c.id === id), o); };
+seed('northstar', 'Leads', { goal: 140 });
+seed('atlas', 'CPA', { goal: 29, source: 'Internal Goal', mode: 'manual', manual: 32, reason: 'June and July are left out. Conversion tracking was broken in those months.' });
 
 /* ---------- Status vocabulary ---------- */
 const badge = (tone, label) => ({ tone, label });
@@ -786,7 +784,7 @@ const HEAD = {
   dashboard: ['Account Overview', 'Which accounts need attention, and why.'],
   clients: ['Clients', 'Every active account, its goal setup and its owner.'],
   performance: ['Performance Tracking', 'Results by client and platform, compared with goals and historical benchmarks.'],
-  benchmarks: ['Benchmarks & Goals', 'Set client goals, or build an internal goal from historical performance.'],
+  benchmarks: ['Benchmarks & Goals', 'Set the goal and benchmark for each client and KPI. Status colors follow them.'],
   budget: ['Budget Tracking', 'Spend and pacing for December 2026, with 20 of 31 days complete.'],
   weekly: ['Performance Tracking', 'Early warning signs, separated from normal week-to-week movement.'],
   monthly: ['Performance Tracking', 'Proposed replacement for the Monthly Goal Tracking spreadsheet tab.'],
@@ -798,7 +796,7 @@ const HEAD = {
 
 /* ---------- Team and permissions ---------- */
 const PERMS = [
-  ['Clients', [['addClient', 'Add clients and map advertising accounts'], ['clientSettings', 'Edit client settings']]],
+  ['Clients', [['clientSettings', 'Edit client settings']]],
   ['Budget', [['budgets', 'Approve and change monthly budgets']]],
   ['Performance', [['goals', 'Edit goals and benchmarks']]],
   ['Activity', [['updates', 'Add team updates']]],
@@ -806,7 +804,7 @@ const PERMS = [
   ['System', [['team', 'Invite team members and set permissions']]],
 ];
 const PERM_LIST = PERMS.flatMap(([, items]) => items), PERM_KEYS = PERM_LIST.map(([k]) => k);
-const MEMBER_PERMS = ['addClient', 'clientSettings', 'goals', 'updates', 'manual', 'sync'];
+const MEMBER_PERMS = ['clientSettings', 'goals', 'updates', 'manual', 'sync'];
 const PRESETS = { member: MEMBER_PERMS, manager: [...MEMBER_PERMS, 'budgets'], all: PERM_KEYS };
 const PRESET_NAMES = [['member', 'Team Member'], ['manager', 'Manager'], ['all', 'All Permissions'], ['custom', 'Custom']];
 const permSet = (keys) => Object.fromEntries(PERM_KEYS.map((k) => [k, keys.includes(k)]));
@@ -821,14 +819,15 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       view: 'dashboard', client: 'northstar', channelClient: 'northstar', q: '', filters: {}, period: 'mtd', chartKpi: '', hover: null, menu: false,
-      updates: UPDATES, manual: MANUAL, goals: {}, notes: {}, info: {}, budgets: {}, people: PEOPLE, me: 'maya', synced: {}, syncing: { 'horizon|Microsoft Ads': true }, modal: null, toast: '',
+      updates: UPDATES, manual: MANUAL, targets: TARGETS, primary: {}, vary: {}, fw: { client: 'northstar', kpi: '' }, notes: {}, info: {}, budgets: {}, people: PEOPLE, me: 'maya', synced: {}, syncing: { 'horizon|Microsoft Ads': true }, modal: null, toast: '',
       rules: { pace: 10, overspend: 25, critical: 15 }, // status thresholds, in percent
     };
   }
 
   /* ---------- Derived account model ---------- */
   account(base, periodId = 'mtd') {
-    const s = this.state, c = { ...base, ...(s.goals[base.id] || {}), ...(s.info[base.id] || {}) }, period = PERIODS.find((p) => p.id === periodId);
+    const s = this.state, kpi = s.primary[base.id] || base.kpi, cfg = s.targets[base.id][kpi], period = PERIODS.find((p) => p.id === periodId), span = period.m ? period.m.length : ELAPSED / DAYS;
+    const c = { ...base, ...(s.info[base.id] || {}), kpi, source: cfg.source, goal: cfg.goal, period: cfg.period, setOn: cfg.setOn, setBy: cfg.setBy, vary: s.vary[base.id] || base.vary };
     const isFresh = !!s.synced[c.id], extra = s.manual.filter((m) => m.client === c.id && !m.counted);
     const now = base.ch.map(([platform, budget, spend, primary], i) => {
       const f = base.fresh && isFresh ? base.fresh[i] : [spend, primary], t = totals(base, f[0], f[1]);
@@ -836,12 +835,13 @@ class Component extends DCLogic {
       const set = s.budgets[c.id + '|' + platform];
       return { platform, budget: set ? set.value : budget, budgetSet: !!set, budgetPending: !!base.budgetPending && !set, ...t };
     });
-    const bench = benchOf(c.kpi, base.months, c.period), rows = now.map((r, i) => {
+    /* The benchmark in use is the historical one unless a manual override is set. Channel benchmarks move by the same ratio. */
+    const hist = benchOf(c.kpi, base.months, c.period), manualBench = cfg.mode === 'manual', bench = manualBench ? cfg.manual : hist, rows = now.map((r, i) => {
       const t = period.m ? add(period.m.map((m) => base.chMonths[m][i])) : r;
-      const chBench = benchOf(c.kpi, base.chMonths.map((m) => m[i]), c.period), goal = roundKpi(c.kpi, (c.goal * chBench) / bench), actual = kpiOf(c.kpi, t);
+      const chHist = benchOf(c.kpi, base.chMonths.map((m) => m[i]), c.period), chBench = manualBench ? roundKpi(c.kpi, (chHist * bench) / hist) : chHist, goal = roundKpi(c.kpi, (c.goal * chHist) / hist), actual = kpiOf(c.kpi, t, span);
       return { ...t, platform: r.platform, budget: r.budget, budgetSet: r.budgetSet, budgetPending: r.budgetPending, bench: chBench, goal, actual, mtd: r, pace: this.pace(r.budget, r.spend), sync: this.sync(c, r.platform) };
     });
-    const mtd = add(now), t = add(rows), budget = sum(now, (r) => r.budget), actual = kpiOf(c.kpi, t);
+    const mtd = add(now), t = add(rows), budget = sum(now, (r) => r.budget), actual = kpiOf(c.kpi, t, span);
     const broken = rows.filter((r) => r.sync.status === 'Error' || r.sync.status === 'Stale'), dataIssue = broken.length > 0, evaluate = !dataIssue || !!period.m;
     rows.forEach((r) => { r.perf = evaluate ? this.perf(c.kpi, r.actual, r.goal, r.bench) : 'none'; });
     const perf = evaluate ? this.perf(c.kpi, actual, c.goal, bench) : 'none', pace = this.pace(budget, mtd.spend, dataIssue);
@@ -855,8 +855,13 @@ class Component extends DCLogic {
     }
     const health = dataIssue ? 'data' : (perf === 'bad' && gap * 100 > s.rules.critical) || pace.severe ? 'critical' : reasons.length ? 'attention' : 'healthy';
     if (health === 'healthy') reasons.push(perf === 'good' ? `${c.kpi} better than ${c.source === 'Internal Goal' ? 'internal ' : ''}goal, budget on track` : `${c.kpi} short of goal, better than benchmark`);
-    const latest = this.log().find((u) => u.client === c.id);
-    return { ...c, base, rows, t, mtd, budget, actual, bench, perf, pace, health, reasons, dataIssue, latest, refresh: dataIssue ? 'Dec 17, 6:04 AM' : isFresh ? 'Just now' : 'Dec 21, 6:10 AM', manual: s.manual.filter((m) => m.client === c.id) };
+    const latest = this.log().find((u) => u.client === c.id), tracks = KPIS.filter((k) => s.targets[base.id][k]).map((k) => ({ ...this.track(base, k, t, span, evaluate), primary: k === c.kpi }));
+    return { ...c, tracks, hist, manualBench, base, rows, t, mtd, budget, actual, bench, perf, pace, health, reasons, dataIssue, latest, refresh: dataIssue ? 'Dec 17, 6:04 AM' : isFresh ? 'Just now' : 'Dec 21, 6:10 AM', manual: s.manual.filter((m) => m.client === c.id) };
+  }
+  /* One KPI's goal, benchmark, current value and status for a client. */
+  track(base, kpi, t, span, evaluate) {
+    const cfg = this.state.targets[base.id][kpi], hist = benchOf(kpi, base.months, cfg.period), manual = cfg.mode === 'manual', bench = manual ? cfg.manual : hist, actual = kpiOf(kpi, t, span);
+    return { ...cfg, kpi, hist, manual, bench, actual, perf: evaluate ? this.perf(kpi, actual, cfg.goal, bench) : 'none' };
   }
   log() { return [...this.state.updates].sort((a, b) => b.date.localeCompare(a.date)); }
   perf(kpi, a, goal, bench) { return a == null ? 'none' : asGood(kpi, a, goal) ? 'good' : asGood(kpi, a, bench) ? 'warn' : 'bad'; }
@@ -910,34 +915,28 @@ class Component extends DCLogic {
   can(k) { const p = this.viewer(); return p.admin || !!p.perms[k]; }
   invite() { return this.show('invite', { email: '', name: '', preset: 'member', perms: permSet(PRESETS.member) }); }
   editPerms(p) { return this.show('perms', { person: p.id, preset: presetOf(p.perms), perms: { ...p.perms } }); }
-  addClient() { return this.show('newClient', { name: '', industry: '', lead: TEAM[0], kpi: 'CPL', source: 'Client Provided', goal: '', acc: Object.fromEntries(PLATFORMS.map((p) => [p, { account: '', budget: '' }])) }); }
-  setAcc(p, k) { return (e) => { const v = e.target.value; this.setState((s) => ({ modal: { ...s.modal, error: '', form: { ...s.modal.form, acc: { ...s.modal.form.acc, [p]: { ...s.modal.form.acc[p], [k]: v } } } } })); }; }
   editBudget(a, r) { return this.show('budget', { client: a.id, platform: r.platform, budget: String(r.budget), note: (this.state.budgets[a.id + '|' + r.platform] || {}).note || '' }); }
   editClientBudget(a) { return this.show('clientBudget', { client: a.id, total: String(a.budget), alloc: Object.fromEntries(a.rows.map((r) => [r.platform, String(r.budget)])), weights: a.rows.map((r) => r.budget) }); }
   clientSettings(a) { return this.show('client', { client: a.id, industry: a.industry, lead: a.lead }); }
-  editGoal(a) { return this.show('goal', { client: a.id, kpi: a.kpi, source: a.source, goal: String(a.goal), period: String(a.period), vary: String(a.vary) }); }
+  /* Form values for one client and KPI. A KPI with no goal yet starts as an internal goal, 10% better than its historical benchmark. */
+  goalForm(a, kpi) {
+    const cfg = this.state.targets[a.id][kpi], hist = benchOf(kpi, a.base.months, cfg ? cfg.period : 6), role = kpi === a.kpi ? 'primary' : 'tracked';
+    return cfg ? { kpi, role, isNew: '', source: cfg.source, goal: String(cfg.goal), period: String(cfg.period), mode: cfg.mode, manual: String(cfg.mode === 'manual' ? cfg.manual : hist), reason: cfg.reason }
+      : { kpi, role, isNew: '1', source: 'Internal Goal', goal: String(roundKpi(kpi, hist * (higherWins(kpi) ? 1.1 : 0.9))), period: '6', mode: 'history', manual: String(hist), reason: '' };
+  }
+  editGoal(a, kpi) { return (e) => this.show('goal', { client: a.id, vary: String(a.vary), ...this.goalForm(a, kpi || a.kpi) })(e); }
+  untrack() {
+    const f = this.state.modal.form, name = CLIENTS.find((c) => c.id === f.client).name;
+    if (!this.can('goals')) return;
+    this.setState((s) => { const kpis = { ...s.targets[f.client] }; delete kpis[f.kpi]; return { targets: { ...s.targets, [f.client]: kpis }, fw: s.fw.client === f.client && s.fw.kpi === f.kpi ? { ...s.fw, kpi: '' } : s.fw }; });
+    this.toast(`${f.kpi} is no longer tracked for ${name}.`); this.close();
+  }
   save() {
     const { type, form: f } = this.state.modal, name = (CLIENTS.find((c) => c.id === f.client) || {}).name, fail = (error) => this.setState((s) => ({ modal: { ...s.modal, error } }));
-    if (!this.can({ update: 'updates', manual: 'manual', goal: 'goals', client: 'clientSettings', newClient: 'addClient', budget: 'budgets', clientBudget: 'budgets', note: 'updates', invite: 'team', perms: 'team' }[type])) return fail('Your permissions do not allow this change.');
+    if (!this.can({ update: 'updates', manual: 'manual', goal: 'goals', client: 'clientSettings', budget: 'budgets', clientBudget: 'budgets', note: 'updates', invite: 'team', perms: 'team' }[type])) return fail('Your permissions do not allow this change.');
     if (type === 'update') {
       if (!f.text.trim()) return fail('Describe what changed before saving.');
       this.setState((s) => ({ updates: [{ ...f, action: f.action.trim() || 'No action needed', id: 'u' + Date.now() }, ...s.updates] })); this.toast(`Update added for ${name}.`);
-    } else if (type === 'newClient') {
-      const nm = f.name.trim(), used = PLATFORMS.filter((p) => f.acc[p].account), g = parseFloat(f.goal), amt = (p) => parseFloat(f.acc[p].budget);
-      if (!nm) return fail('Enter the client name.');
-      if (CLIENTS.some((c) => c.name.toLowerCase() === nm.toLowerCase())) return fail(`${nm} is already a client.`);
-      if (!f.industry.trim()) return fail('Enter an industry.');
-      if (!(g > 0)) return fail('Enter a goal greater than zero.');
-      if (!used.length) return fail('Map at least one advertising account.');
-      const missing = used.find((p) => !(amt(p) > 0));
-      if (missing) return fail(`Enter the monthly budget for ${missing}.`);
-      const small = used.find((p) => amt(p) < Math.max(500, f.kpi === 'ROAS' ? 0 : g * 10));
-      if (small) return fail(`For this demo, the ${small} budget must be at least ${money(Math.max(500, f.kpi === 'ROAS' ? 0 : g * 10))}.`);
-      const c = makeClient({ ...f, name: nm, industry: f.industry.trim(), goal: roundKpi(f.kpi, g), by: this.viewer().name }, used), pending = !this.can('budgets');
-      c.budgetPending = pending;
-      CLIENTS.push(c);
-      this.setState((s) => ({ synced: { ...s.synced, [c.id]: true }, updates: [{ id: 'u' + Date.now(), client: c.id, date: '2026-12-21', who: f.lead, type: 'Data', text: `Client onboarded. ${used.length} advertising ${used.length === 1 ? 'account' : 'accounts'} mapped.`, action: pending ? 'Budget approval needed for the proposed budgets. Confirm the first full sync.' : 'Confirm the first full sync, then review the goal after two weeks.', status: pending ? 'Not Started' : 'Scheduled' }, ...s.updates] }));
-      this.toast(`${nm} added. Demo history was generated in place of the first Windsor.ai sync.`);
     } else if (type === 'budget') {
       const v = parseFloat(f.budget);
       if (!(v > 0)) return fail('Enter a budget greater than zero.');
@@ -971,11 +970,14 @@ class Component extends DCLogic {
       if (!CLIENTS.find((c) => c.id === f.client).ch.some((x) => x[0] === f.platform)) return fail(`${name} does not run ${f.platform}. Choose another platform.`);
       this.setState((s) => ({ manual: [{ ...f, value: v, id: 'e' + Date.now() }, ...s.manual] })); this.toast(`Manual ${f.metric.toLowerCase()} added to ${name}.`);
     } else {
-      const g = parseFloat(f.goal), vary = parseFloat(f.vary);
+      const g = parseFloat(f.goal), vary = parseFloat(f.vary), manual = f.mode === 'manual', m = parseFloat(f.manual), primary = f.role === 'primary';
+      if (manual && !(m > 0)) return fail('Enter a manual benchmark greater than zero.');
+      if (manual && !f.reason.trim()) return fail('Add a short reason for the manual benchmark.');
       if (!(g > 0)) return fail('Enter a goal greater than zero.');
-      if (!(vary >= 1 && vary <= 30)) return fail('Enter a normal weekly variation from 1% to 30%.');
-      this.setState((s) => ({ goals: { ...s.goals, [f.client]: { kpi: f.kpi, source: f.source, goal: roundKpi(f.kpi, g), period: +f.period, vary, setOn: TODAY, setBy: this.viewer().name } } }));
-      this.toast(`Goal updated for ${name}. Locked until ${reviewDay(TODAY)}.`);
+      if (primary && !(vary >= 1 && vary <= 30)) return fail('Enter a normal weekly variation from 1% to 30%.');
+      const saved = { goal: roundKpi(f.kpi, g), source: f.source, period: +f.period, mode: manual ? 'manual' : 'history', manual: manual ? roundKpi(f.kpi, m) : null, reason: manual ? f.reason.trim() : '', setOn: TODAY, setBy: this.viewer().name };
+      this.setState((s) => ({ targets: { ...s.targets, [f.client]: { ...s.targets[f.client], [f.kpi]: saved } }, ...(primary ? { primary: { ...s.primary, [f.client]: f.kpi }, vary: { ...s.vary, [f.client]: vary } } : {}) }));
+      this.toast(`${f.kpi} goal and benchmark saved for ${name}. Locked until ${reviewDay(TODAY)}.`);
     }
     this.close();
   }
@@ -1015,14 +1017,18 @@ class Component extends DCLogic {
     return lead + `worse than the ${f(a.bench)} benchmark.`;
   }
   editNote(a, period) { const saved = this.state.notes[a.id + '|' + period]; return this.show('note', { client: a.id, period, text: saved ? saved.text : this.autoNote(a) }); }
-  rule(a) { const g = fmtKpi(a.kpi, a.goal), m = fmtKpi(a.kpi, a.bench), up = higherWins(a.kpi); return { green: `${g} or ${up ? 'higher' : 'lower'}`, yellow: up ? `${m} up to ${g}` : `Above ${g}, up to ${m}`, red: `${up ? 'Below' : 'Above'} ${m}` }; }
+  /* Green, yellow and red ranges, written from the goal and the benchmark in use. Yellow only exists when the goal is better than the benchmark. */
+  rule(kpi, goal, bench) {
+    const g = fmtKpi(kpi, goal), m = fmtKpi(kpi, bench), up = higherWins(kpi), room = goal !== bench && asGood(kpi, goal, bench);
+    return { green: `${g} or ${up ? 'higher' : 'lower'}`, yellow: !room ? 'None. The goal is not better than the benchmark.' : up ? `${m} up to ${g}` : `Above ${g}, up to ${m}`, red: `${up ? 'Below' : 'Above'} ${room ? m : g}` };
+  }
   gapText(kpi, v, ref) { const d = Math.abs(v - ref) / ref; return v == null ? 'No data' : d < 0.0005 ? 'Equal' : `${pct(d, 1)} ${asGood(kpi, v, ref) ? 'better' : 'worse'}`; }
   chart(id, kpi, points, refs, band) {
     const W = 560, H = 236, L = 50, R = 118, T = 22, B = 30, all = [...points.map((p) => p.v), ...refs.map((r) => r.v), ...(band || [])];
     let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.15 || 1, rough = (hi - lo + 2 * pad) / 4, mag = 10 ** Math.floor(Math.log10(rough)), step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= rough);
     lo = Math.floor((lo - pad) / step) * step; hi = Math.ceil((hi + pad) / step) * step;
     const x = (i) => L + 18 + (i * (W - L - R - 36)) / (points.length - 1), y = (v) => T + ((hi - v) / (hi - lo)) * (H - T - B), ticks = [];
-    for (let v = lo; v <= hi + step / 1000; v += step) ticks.push({ y: y(v).toFixed(1), ty: (y(v) + 4).toFixed(1), t: kpi === 'ROAS' ? v.toFixed(step < 0.1 ? 2 : 1) + 'x' : '$' + (step < 1 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US')) });
+    for (let v = lo; v <= hi + step / 1000; v += step) ticks.push({ y: y(v).toFixed(1), ty: (y(v) + 4).toFixed(1), t: kpi === 'Leads' ? Math.round(v).toLocaleString('en-US') : kpi === 'ROAS' ? v.toFixed(step < 0.1 ? 2 : 1) + 'x' : '$' + (step < 1 ? v.toFixed(2) : Math.round(v).toLocaleString('en-US')) });
     const rs = refs.map((r) => ({ ...r, y: y(r.v).toFixed(1), ly: y(r.v) + 4, label: `${r.name} ${fmtKpi(kpi, r.v)}` })).sort((a, b) => a.ly - b.ly);
     if (rs[1] && rs[1].ly - rs[0].ly < 15) { const mid = (rs[0].ly + rs[1].ly) / 2; rs[0].ly = mid - 7.5; rs[1].ly = mid + 7.5; }
     const h = this.state.hover, on = h && h.id === id ? points[h.i] : null, w = (W - L - R) / points.length, last = points.length - 1;
@@ -1059,7 +1065,6 @@ class Component extends DCLogic {
       view.moreAlerts = review.length > 3; view.hasAlerts = review.length > 0; view.noAlerts = !review.length;
       const toClients = (preset) => () => this.go('clients', { filters: { ...Object.fromEntries(Object.entries(s.filters).filter(([k]) => !k.startsWith('clients.'))), ...preset } });
       view.seeMore = toClients({ 'clients.health': 'review' });
-      view.scenarios = SCENARIOS.map(([letter, label, id]) => ({ letter, label, name: CLIENTS.find((c) => c.id === id).name, open: this.open(id) }));
       const rows = [...all].sort((a, c) => order.indexOf(a.health) - order.indexOf(c.health)).slice(0, 5);
       view.seeAll = toClients({});
       tbl = this.table('Account Overview by Client', ['Client', ['Performance', 'w140'], ['Actual', 'num'], ['Goal', 'num'], ['Benchmark', 'num'], ['Spend', 'num'], ['Monthly Budget', 'num'], ['Budget %', 'num w110', 'The tick marks how much of the month has passed']],
@@ -1083,11 +1088,22 @@ class Component extends DCLogic {
       note = 'Primary KPI values are in bold. Channel goals scale the account goal by each channel’s own benchmark. Metric availability is subject to Windsor.ai platform support and account configuration.';
     }
     if (v === 'benchmarks') {
-      view.examples = [['northstar', 'Lower is better'], ['clearview', 'Lower is better'], ['momentum', 'Higher is better']].map(([id, dir]) => { const a = all.find((x) => x.id === id); return { title: `${a.kpi}: ${a.name}`, dir, ...this.scale(a.kpi, a.actual, a.goal, a.bench), badge: PERF[a.perf], ...this.rule(a) }; });
-      filters = [fClient(), fKpi(), this.filter('source', 'Goal Source', ['Client Provided', 'Internal Goal']), this.filter('status', 'Status', perfNames)];
-      const rows = all.filter((a) => byClient(a) && is('kpi', a.kpi) && is('source', a.source) && is('status', a.perf)); count = `${rows.length} of ${all.length} goals`;
-      tbl = this.table('Goals and Benchmarks', [['Client', 'w170'], 'KPI', 'Goal Source', ['Goal', 'num'], 'Historical Period', ['Historical Benchmark', 'num'], ['Current Performance', 'num'], ['Performance Status'], 'Set On', 'Next Review', ...(can.goals ? ['Action'] : [])],
-        rows.map((a) => ({ cells: [link(a), t(a.kpi), t(a.source, a.source === 'Internal Goal' ? this.goalGap(a.kpi, a.goal, a.bench).text : ''), num(goalText(a, a.goal)), t(a.period + ' Months'), num(goalText(a, a.bench)), num(a.dataIssue ? 'On hold' : goalText(a, a.actual)), b(PERF[a.perf]), t(fullDay(a.setOn), 'by ' + a.setBy, 'keep'), t(reviewDay(a.setOn)), ...(can.goals ? [act('Edit Goal', this.editGoal(a))] : [])] })));
+      /* Performance Framework: one client and KPI at a time, drawn from its saved goal and benchmark. */
+      const A = all.find((x) => x.id === s.fw.client) || all[0], fk = s.fw.kpi || A.kpi, tr = A.tracks.find((x) => x.kpi === fk), up = higherWins(fk), f = (x) => fmtKpi(fk, x), live = (label) => (fk === 'Leads' ? label + ', projected to month end' : label);
+      const histNow = tr ? tr.hist : benchOf(fk, A.base.months, 6);
+      view.fw = { client: { value: A.id, options: names.map(([x, y]) => ({ v: x, t: y })), set: (e) => this.setState({ fw: { client: e.target.value, kpi: '' } }) },
+        kpi: { value: fk, options: KPIS.map((k) => ({ v: k, t: k === A.kpi ? `${k} (primary)` : A.tracks.some((x) => x.kpi === k) ? k : `${k} (no goal)` })), set: (e) => this.setState((st) => ({ fw: { ...st.fw, kpi: e.target.value } })) },
+        edit: this.editGoal(A, fk), editLabel: tr ? 'Edit Goal' : 'Set Goal', set: !!tr, unset: !tr, title: `${fk}: ${A.name}`, dir: up ? 'Higher is better' : 'Lower is better',
+        none: `No ${fk} goal is set for ${A.name}. Its historical 6-month benchmark is ${f(histNow)}.`,
+        ...(tr ? { scale: this.scale(fk, tr.actual, tr.goal, tr.bench), badge: PERF[tr.perf], ...this.rule(fk, tr.goal, tr.bench),
+          facts: [['Goal', f(tr.goal), tr.source], ['Benchmark in Use', f(tr.bench), tr.manual ? 'Manual override' : `Historical, ${tr.period} months`], ['Historical Benchmark', f(tr.hist), `Calculated from ${tr.period} months`], ['Current', tr.perf === 'none' ? 'On hold' : f(tr.actual), live('December to date')]].map(([label, value, sub]) => ({ label, value, sub })),
+          note: [tr.primary ? 'Primary KPI. It sets the account status.' : 'Tracked KPI. It does not change the account status.', tr.manual ? `Manual benchmark reason: ${tr.reason}` : '', `Set ${fullDay(tr.setOn)} by ${tr.setBy}. Next review ${reviewDay(tr.setOn)}.`].filter(Boolean).join(' ') } : {}) };
+      filters = [fClient(), this.filter('kpi', 'KPI', KPIS), this.filter('source', 'Goal Source', ['Client Provided', 'Internal Goal']), this.filter('status', 'Status', perfNames)];
+      const every = all.flatMap((a) => a.tracks.map((x) => ({ a, x }))), rows = every.filter(({ a, x }) => byClient(a) && is('kpi', x.kpi) && is('source', x.source) && is('status', x.perf)); count = `${rows.length} of ${every.length} goals`;
+      tbl = this.table('Goals and Benchmarks', [['Client', 'w170'], 'KPI', ['Goal', 'num'], ['Benchmark', 'num'], ['Thresholds', 'w140', 'Green: goal met. Red: underperforming. Yellow is everything between'], ['Current', 'num'], 'Status', 'Next Review', ...(can.goals ? ['Action'] : [])],
+        rows.map(({ a, x }) => { const r = this.rule(x.kpi, x.goal, x.bench); return { cells: [link(a), t(x.kpi, x.primary ? 'Primary' : 'Tracked'), num(fmtKpi(x.kpi, x.goal), x.source === 'Internal Goal' ? 'Internal' : 'Client'), { v: fmtKpi(x.kpi, x.bench), sub: x.manual ? `Manual, history ${fmtKpi(x.kpi, x.hist)}` : `${x.period}-month history`, cls: 'num keep' }, { zones: { green: r.green, red: r.red }, cls: 'keep' }, num(x.perf === 'none' ? 'On hold' : fmtKpi(x.kpi, x.actual), x.kpi === 'Leads' && x.perf !== 'none' ? 'Projected' : ''), b(PERF[x.perf]), t(reviewDay(x.setOn), 'Set ' + fullDay(x.setOn), 'keep'), ...(can.goals ? [act('Edit Goal', this.editGoal(a, x.kpi))] : [])] }; }));
+      tbl.cls = 'tight';
+      note = 'The primary KPI sets the account status. Tracked KPIs are shown next to it. Month-to-date leads are projected to a full month before they are compared.';
     }
     if (v === 'budget') {
       filters = [fClient(), fPlat(), this.filter('pace', 'Pacing Status', ['On Track', 'Overpacing', 'Underpacing', 'Unverified'])];
@@ -1143,25 +1159,26 @@ class Component extends DCLogic {
       view.invite = this.invite();
     }
     if (v === 'client') {
-      const c = CLIENTS.find((x) => x.id === s.client), a = this.account(c, s.period), now = this.account(c), w = this.weekly(now), k = s.chartKpi || a.kpi, own = k === a.kpi, p = now.pace, bk = own ? a.bench : benchOf(k, c.months, a.period), ch = kpiOf(k, now.mtd);
+      const c = CLIENTS.find((x) => x.id === s.client), a = this.account(c, s.period), now = this.account(c), w = this.weekly(now), k = s.chartKpi || a.kpi, trk = a.tracks.find((x) => x.kpi === k), own = !!trk, p = now.pace, bk = trk ? trk.bench : benchOf(k, c.months, a.period), ch = kpiOf(k, now.mtd, ELAPSED / DAYS), benchName = a.manualBench ? 'manual benchmark' : `${a.period}-month benchmark`, proj = a.kpi === 'Leads' && s.period === 'mtd';
       const points = c.months.slice(-6).map((m, i) => ({ label: MONTHS[i + 6].slice(0, 3), full: MONTHS[i + 6], v: kpiOf(k, m) })); if (!now.dataIssue && ch != null) points.push({ label: 'Dec', full: 'Dec 2026, month to date', v: ch, partial: true });
       const wpts = w.vals.slice(0, now.dataIssue ? 6 : 8).map((x, i) => ({ label: WEEKS[i], full: 'Week of ' + WEEKS[i], v: x }));
       const periodLabel = PERIODS.find((x) => x.id === s.period).label;
       showPeriod = true;
-      view.c = { name: a.name, badge: HEALTH[now.health], reasons: now.reasons, showReasons: now.health !== 'healthy', settings: this.clientSettings(a), editBudget: this.editClientBudget(now), metricTip: METRIC_TIP, lockLine: `Benchmark and goal set ${fullDay(a.setOn)} by ${a.setBy}. Locked until ${reviewDay(a.setOn)}.`, lead: a.lead, platforms: a.rows.map((r) => r.platform).join(', '), refresh: now.refresh, dataIssue: now.dataIssue, retry: this.retry(now, a.rows[0].platform), syncing: now.rows.some((r) => r.sync.status === 'Syncing'), back: () => this.go('dashboard'), add: this.addUpdate(a.id), manual: this.addManual(a.id), editGoal: this.editGoal(a),
+      view.c = { name: a.name, badge: HEALTH[now.health], reasons: now.reasons, showReasons: now.health !== 'healthy', settings: this.clientSettings(a), editBudget: this.editClientBudget(now), metricTip: METRIC_TIP, lockLine: `Benchmark and goal set ${fullDay(a.setOn)} by ${a.setBy}. Locked until ${reviewDay(a.setOn)}.` + (a.manualBench ? ` Historical ${a.period}-month benchmark: ${goalText(a, a.hist)}.` : ''),
+        tracked: a.tracks.filter((x) => !x.primary).map((x) => ({ kpi: x.kpi, line: `${x.perf === 'none' ? 'On hold' : fmtKpi(x.kpi, x.actual) + (x.kpi === 'Leads' && s.period === 'mtd' ? ' projected' : '')}, goal ${fmtKpi(x.kpi, x.goal)}, benchmark ${fmtKpi(x.kpi, x.bench)}`, badge: PERF[x.perf] })), hasTracked: a.tracks.length > 1, lead: a.lead, platforms: a.rows.map((r) => r.platform).join(', '), refresh: now.refresh, dataIssue: now.dataIssue, retry: this.retry(now, a.rows[0].platform), syncing: now.rows.some((r) => r.sync.status === 'Syncing'), back: () => this.go('dashboard'), add: this.addUpdate(a.id), manual: this.addManual(a.id), editGoal: this.editGoal(a),
         pace: p.badge, used: Math.min(100, p.used * 100).toFixed(1), usedText: pct(p.used, 1), mark: (((now.dataIssue ? 16 : ELAPSED) / DAYS) * 100).toFixed(1), dayText: `Day ${now.dataIssue ? 16 : ELAPSED} of ${DAYS}`,
         budgetTop: [['Monthly Budget', money(now.budget)], ['Spend to Date', money(now.mtd.spend)], ['Remaining', money(p.left)]].map(([label, value]) => ({ label, value })),
         budgetMore: [['Projected Spend', `${money(p.projected)} (${pct(p.ratio)})`], ['Recommended Daily', money(p.daily)], ['Average Daily', money(p.avg)]].map(([label, value]) => ({ label, value })),
         scale: this.scale(a.kpi, a.actual, a.goal, a.bench), perf: PERF[a.perf],
-        goal: [['Actual ' + a.kpi, goalText(a, a.actual)], ['Goal', goalText(a, a.goal)], [a.period + '-Month Benchmark', goalText(a, a.bench)]].map(([label, value]) => ({ label, value })),
-        versus: [['Goal Source', a.source === 'Internal Goal' ? 'Internal' : 'Client', a.source === 'Internal Goal' ? `No client goal is set. This internal goal is ${pct(Math.abs(a.goal - a.bench) / a.bench)} better than the ${a.period}-month benchmark.` : ''], ['Vs. Goal', a.perf === 'none' ? 'On hold' : this.gapText(a.kpi, a.actual, a.goal)], ['Vs. Benchmark', a.perf === 'none' ? 'On hold' : this.gapText(a.kpi, a.actual, a.bench)]].map(([label, value, tip]) => ({ label, value, tip })),
+        goal: [[(proj ? 'Projected ' : 'Actual ') + a.kpi, goalText(a, a.actual)], ['Goal', goalText(a, a.goal)], [a.manualBench ? 'Manual Benchmark' : a.period + '-Month Benchmark', goalText(a, a.bench)]].map(([label, value]) => ({ label, value })),
+        versus: [['Goal Source', a.source === 'Internal Goal' ? 'Internal' : 'Client', a.source === 'Internal Goal' ? `No client goal is set. This internal goal is ${pct(Math.abs(a.goal - a.bench) / a.bench)} better than the ${benchName}.` : ''], ['Vs. Goal', a.perf === 'none' ? 'On hold' : this.gapText(a.kpi, a.actual, a.goal)], ['Vs. Benchmark', a.perf === 'none' ? 'On hold' : this.gapText(a.kpi, a.actual, a.bench)]].map(([label, value, tip]) => ({ label, value, tip })),
         metrics: [['Leads', a.t.leads.toLocaleString('en-US')], ['Conversions', a.t.conv.toLocaleString('en-US')], ['Revenue', money(a.t.rev)], ['CPL', fmtKpi('CPL', kpiOf('CPL', a.t))], ['CPA', fmtKpi('CPA', kpiOf('CPA', a.t))], ['ROAS', fmtKpi('ROAS', kpiOf('ROAS', a.t))]].map(([label, value]) => ({ label, value })),
-        kpis: ['CPL', 'CPA', 'ROAS'].map((x) => ({ label: x, pressed: String(x === k), cls: x === k ? 'on' : '', pick: () => this.setState({ chartKpi: x, hover: null }) })), chartTitle: `Monthly ${k}`,
-        chartNote: [now.dataIssue ? 'Full months only.' : 'Hollow point: December to date.', own ? '' : `No ${k} goal set.`].filter(Boolean).join(' '),
+        kpis: KPIS.map((x) => ({ label: x, pressed: String(x === k), cls: x === k ? 'on' : '', pick: () => this.setState({ chartKpi: x, hover: null }) })), chartTitle: `Monthly ${k}`,
+        chartNote: [now.dataIssue ? 'Full months only.' : k === 'Leads' ? 'Hollow point: December, projected to month end.' : 'Hollow point: December to date.', own ? '' : `No ${k} goal set.`].filter(Boolean).join(' '),
         w: { badge: w.badge, line: now.dataIssue ? 'Recent weeks appear once the source syncs.' : `This week ${fmtKpi(w.kpi, w.cur)}. Normal range (shaded) ${fmtKpi(w.kpi, w.lo)} to ${fmtKpi(w.kpi, w.hi)}, ±${w.vary}%. ${w.trend}.`, title: `Weekly ${w.kpi}` },
         updates: this.log().filter((u) => u.client === a.id).map((u) => this.updateRow(u)), entries: a.manual.map((m) => ({ text: `${m.metric}: ${['Spend', 'Revenue'].includes(m.metric) ? money(m.value) : m.value}`, sub: `${m.platform}, ${day(m.date)}. ${m.note}` })), hasEntries: a.manual.length > 0, noEntries: !a.manual.length };
-      view.charts = { month: this.chart('month', k, points, [...(own ? [{ name: 'Goal', v: a.goal }] : []), { name: 'Benchmark', v: bk }]), week: this.chart('week', w.kpi, wpts, [{ name: 'Benchmark', v: w.bench }], [w.lo, w.hi]) };
-      tbl = this.table('Channel Breakdown', [['Platform', 'w120'], ['Spend', 'num'], ['Leads', 'num'], ['Conversions', 'num'], ['Revenue', 'num'], [a.kpi, 'num'], ['Goal', 'num'], ['Benchmark', 'num'], ['Status', 'w140']], a.rows.map((r) => ({ cells: [t(r.platform), num(money(r.spend)), num(r.leads.toLocaleString('en-US')), num(r.conv.toLocaleString('en-US')), num(money(r.rev)), num(goalText(a, r.actual)), num(goalText(a, r.goal)), num(goalText(a, r.bench)), b(PERF[r.perf])] })));
+      view.charts = { month: this.chart('month', k, points, [...(trk ? [{ name: 'Goal', v: trk.goal }] : []), { name: 'Benchmark', v: bk }]), week: this.chart('week', w.kpi, wpts, [{ name: 'Benchmark', v: w.bench }], [w.lo, w.hi]) };
+      tbl = this.table('Channel Breakdown', [['Platform', 'w120'], ['Spend', 'num'], ['Leads', 'num'], ['Conversions', 'num'], ['Revenue', 'num'], [a.kpi === 'Leads' ? 'Monthly Leads' : a.kpi, 'num'], ['Goal', 'num'], ['Benchmark', 'num'], ['Status', 'w140']], a.rows.map((r) => ({ cells: [t(r.platform), num(money(r.spend)), num(r.leads.toLocaleString('en-US')), num(r.conv.toLocaleString('en-US')), num(money(r.rev)), num(goalText(a, r.actual)), num(goalText(a, r.goal)), num(goalText(a, r.bench)), b(PERF[r.perf])] })));
     }
 
     /* ---------- Modal ---------- */
@@ -1172,11 +1189,6 @@ class Component extends DCLogic {
       if (type === 'update') modal = { title: 'Add Update', desc: 'Log what changed and what happens next. The newest update shows on the dashboard.', save: 'Save Update', fields: [sel('client', 'Client', names), inp('date', 'Date', 'date', '', 1), sel('who', 'Team Member', TEAM, 1), sel('type', 'Update Type', ['Optimization', 'Budget', 'Performance', 'Creative', 'Data', 'Strategy'], 1), sel('status', 'Follow-up Status', Object.keys(FOLLOW), 1), inp('text', 'Update', 'area', 'What changed?'), inp('action', 'Optimization Action', 'area', 'What are we doing about it?')] };
       if (type === 'manual') modal = { title: 'Add Manual Data', desc: 'Use this when a metric is not available automatically. The value is added to December totals and labeled Manual.', save: 'Save Data', fields: [sel('client', 'Client', names), sel('platform', 'Platform', base.ch.some((x) => x[0] === f.platform) ? base.ch.map((x) => x[0]) : [f.platform, ...base.ch.map((x) => x[0])], 1), inp('date', 'Date', 'date', '', 1), sel('metric', 'Metric', ['Spend', 'Leads', 'Conversions', 'Revenue'], 1), inp('value', 'Value', 'number', '0', 1), inp('note', 'Note', 'text', 'Where did this number come from?')] };
       if (type === 'client') modal = { title: 'Client Settings', desc: base.name, save: 'Save Settings', fields: [inp('industry', 'Industry', 'text', '', 1), sel('lead', 'Account Lead', TEAM, 1)] };
-      if (type === 'newClient') modal = { title: 'Add Client', desc: 'Set up the client, then map its advertising accounts from Windsor.ai.', save: 'Add Client', cls: 'wide',
-        fields: [inp('name', 'Client Name', 'text', 'Company name', 1), inp('industry', 'Industry', 'text', 'For example, Healthcare', 1), sel('lead', 'Account Lead', TEAM, 1), sel('kpi', 'Primary KPI', ['CPL', 'CPA', 'ROAS'], 1), sel('source', 'Goal Source', ['Client Provided', 'Internal Goal'], 1), inp('goal', `Goal (${f.kpi})`, 'number', f.kpi === 'ROAS' ? '4.0' : '100', 1)],
-        accounts: PLATFORMS.map((p) => ({ platform: p, value: f.acc[p].account, set: this.setAcc(p, 'account'), budget: f.acc[p].budget, setBudget: this.setAcc(p, 'budget'), off: !f.acc[p].account, options: [{ v: '', t: 'Not used' }, ...WINDSOR[p].map((x) => ({ v: x, t: x })), { v: 'manual', t: 'Manual entry, no Windsor.ai account' }] })),
-        budgetLabel: can.budgets ? 'Approved Monthly Budget ($)' : 'Proposed Monthly Budget ($)',
-        accountsNote: (can.budgets ? '' : 'Someone with the budget permission approves proposed budgets in Budget Tracking. ') + 'The lists show accounts connected in Windsor.ai that are not mapped to a client yet. ' + METRIC_TIP };
       if (type === 'budget') {
         const a = this.account(base), row = a.rows.find((x) => x.platform === f.platform), v = parseFloat(f.budget), p = v > 0 ? this.pace(v, row.mtd.spend, a.dataIssue) : null;
         modal = { title: 'Edit Approved Budget', desc: `${base.name}, ${f.platform}. December 2026.`, save: 'Save Budget', fields: [inp('budget', 'Approved Monthly Budget ($)', 'number', '', 1), inp('note', 'Note', 'text', 'Optional', 1)],
@@ -1206,26 +1218,35 @@ class Component extends DCLogic {
           hint: `Automatic note: ${auto}`, reset: f.text.trim() !== auto ? () => this.setState((st) => ({ modal: { ...st.modal, form: { ...st.modal.form, text: auto } } })) : null };
       }
       if (type === 'goal') {
-        const bench = benchOf(f.kpi, base.months, +f.period), g = parseFloat(f.goal), a = this.account(base), actual = kpiOf(f.kpi, a.mtd), up = higherWins(f.kpi), internal = f.source === 'Internal Goal';
-        const better = (x) => String(roundKpi(f.kpi, bench * (1 + ((up ? 1 : -1) * x) / 100))), setForm = (fn) => this.setState((st) => ({ modal: { ...st.modal, error: '', form: { ...st.modal.form, ...fn(st.modal.form) } } }));
-        const gap = g > 0 ? this.goalGap(f.kpi, g, bench) : null;
-        modal = { title: 'Edit Goal', desc: base.name, save: 'Save Goal',
-          fields: [{ ...sel('kpi', 'KPI', ['CPL', 'CPA', 'ROAS'], 1), set: (e) => { const kpi = e.target.value; setForm((fm) => ({ kpi, goal: String(roundKpi(kpi, benchOf(kpi, base.months, +fm.period) * (kpi === 'ROAS' ? 1.1 : 0.9))) })); } },
+        const a = this.account(base), k = f.kpi, up = higherWins(k), hist = benchOf(k, base.months, +f.period), manual = f.mode === 'manual', m = parseFloat(f.manual), bench = manual ? (m > 0 ? roundKpi(k, m) : null) : hist;
+        const g = parseFloat(f.goal), actual = kpiOf(k, a.mtd, ELAPSED / DAYS), internal = f.source === 'Internal Goal', primary = f.role === 'primary', wasPrimary = k === a.kpi, fmt = (x) => fmtKpi(k, x);
+        const setForm = (fn) => this.setState((st) => ({ modal: { ...st.modal, error: '', form: { ...st.modal.form, ...fn(st.modal.form) } } }));
+        const better = (x) => String(roundKpi(k, (bench || hist) * (1 + ((up ? 1 : -1) * x) / 100))), gap = g > 0 && bench ? this.goalGap(k, g, bench) : null, ready = g > 0 && bench;
+        modal = { title: f.isNew ? 'Set Goal & Benchmark' : 'Edit Goal & Benchmark', desc: `${base.name}. Status colors update from these values.`, save: 'Save Changes', cls: 'wide',
+          fields: [
+            /* Picking another KPI loads its saved goal, or a starting point if it has none yet. */
+            { ...sel('kpi', 'KPI', KPIS.map((x) => [x, x === a.kpi ? `${x} (primary)` : x]), 1), set: (e) => { const kpi = e.target.value; setForm(() => this.goalForm(a, kpi)); } },
+            wasPrimary ? { ...sel('role', 'Role', [['primary', 'Primary KPI, sets account status']], 1), off: true } : sel('role', 'Role', [['tracked', 'Tracked KPI'], ['primary', 'Make primary, sets account status']], 1),
             sel('period', 'Historical Period', [['6', '6 Months (recommended)'], ['12', '12 Months']], 1),
-            /* An internal goal starts at 10% better than the benchmark. */
+            { ...sel('mode', 'Benchmark', [['history', 'Historical average'], ['manual', 'Manual override']], 1), set: (e) => { const mode = e.target.value; setForm(() => ({ mode, manual: String(hist) })); } },
+            ...(manual ? [inp('manual', `Manual Benchmark (${k})`, 'number', '', 1), inp('reason', 'Reason for Override', 'text', 'Why the historical average does not fit', 1)] : []),
+            /* An internal goal starts at 10% better than the benchmark in use. */
             { ...sel('source', 'Goal Source', ['Client Provided', 'Internal Goal'], 1), set: (e) => { const source = e.target.value; setForm(() => (source === 'Internal Goal' ? { source, goal: better(10) } : { source })); } },
-            inp('goal', `Goal (${f.kpi})`, 'number', '', 1), inp('vary', 'Normal Weekly Variation (%)', 'number', '', 1)],
-          goal: { bench: fmtKpi(f.kpi, bench), period: f.period, internal, sug: [10, 15].map((x) => ({ label: `${x}% Better`, pick: () => setForm(() => ({ goal: better(x) })) })), badge: g > 0 ? PERF[a.dataIssue ? 'none' : this.perf(f.kpi, actual, g, bench)] : null, actual: fmtKpi(f.kpi, actual),
-            gap: gap ? `This goal is ${gap.text.replace('Same as benchmark', 'the same as the benchmark')}.` : '', warn: !gap ? '' : internal && gap.stretch ? 'Internal goals more than 20% better than benchmark are stretch targets. 10% to 15% is recommended.' : gap.easy ? 'This goal is easier to reach than the benchmark.' : '',
-            lock: `Six months suits most accounts. Use 12 for seasonal or low-volume accounts. Saving locks the benchmark and goal until ${reviewDay(TODAY)}.` } };
+            inp('goal', `Goal (${k === 'Leads' ? 'leads per month' : k})`, 'number', '', 1),
+            ...(primary ? [inp('vary', 'Normal Weekly Variation (%)', 'number', '', 1)] : [])],
+          goal: { hist: fmt(hist), period: f.period, manual, bench: bench ? fmt(bench) : 'Not set', internal, sug: [10, 15].map((x) => ({ label: `${x}% Better`, pick: () => setForm(() => ({ goal: better(x) })) })),
+            badge: ready ? PERF[a.dataIssue ? 'none' : this.perf(k, actual, g, bench)] : null, actual: (a.dataIssue ? 'On hold' : fmt(actual)) + (k === 'Leads' && !a.dataIssue ? ' projected' : ''), dir: up ? 'Higher is better' : 'Lower is better',
+            rule: ready ? this.rule(k, roundKpi(k, g), bench) : null,
+            gap: gap ? `This goal is ${gap.text.replace('Same as benchmark', 'the same as the benchmark')}.` : '', warn: !gap ? '' : internal && gap.stretch ? 'Internal goals more than 20% better than benchmark are stretch targets. 10% to 15% is recommended.' : gap.easy ? 'This goal is easier to reach than the benchmark, so there is no yellow range.' : '',
+            lock: `Six months suits most accounts. Use 12 for seasonal or low-volume accounts. The historical benchmark is always kept, even with a manual override. Saving locks the benchmark and goal until ${reviewDay(TODAY)}.` },
+          remove: !f.isNew && !wasPrimary ? () => this.untrack() : null };
       }
       modal = { cls: '', ...modal, error, saveFn: () => this.save(), close: () => this.close(), keys: (e) => this.dialogKeys(e) };
     }
     const inPerf = PERF_TABS.some(([id]) => id === v), head = v === 'client' ? ['', ''] : HEAD[v], active = v === 'client' ? 'dashboard' : inPerf ? 'performance' : v;
     return {
       ...view, tbl, filters, count, note, modal, toast: s.toast, title: head[0], subtitle: head[1], q: s.q, setQ: (e) => this.setState({ q: e.target.value }), viewKey: inPerf ? 'performance' : v + (v === 'client' ? s.client : ''),
-      tabs: inPerf ? PERF_TABS.map(([id, label]) => ({ label, cls: id === v ? 'on' : '', selected: String(id === v), go: () => this.go(id) })) : null, can, addClient: this.addClient(),
-      viewer: { value: s.me, options: s.people.map((p) => ({ v: p.id, t: `${p.name} (${p.status === 'Invited' ? 'invited' : accessOf(p)})` })), set: (e) => this.setState({ me: e.target.value }) },
+      tabs: inPerf ? PERF_TABS.map(([id, label]) => ({ label, cls: id === v ? 'on' : '', selected: String(id === v), go: () => this.go(id) })) : null, can,
       is: Object.fromEntries([...Object.keys(HEAD), 'client'].map((k) => [k, k === v])), notClient: v !== 'client', hasFilters: filters.length > 0, showPeriod, period: { value: s.period, options: PERIODS.map((p) => ({ v: p.id, t: p.label })), set: (e) => this.setState({ period: e.target.value }) },
       showBar: (filters.length > 0 || showPeriod) && v !== 'client' && v !== 'channels', dirty: filters.some((f) => f.value !== 'All') || !!q, clear: () => this.setState({ filters: {}, q: '' }), showTable: tbl && v !== 'client', searchLabel: v === 'updates' ? 'Search updates' : 'Search clients',
       nav: Object.fromEntries(NAV.flatMap(([, items]) => items).map(([id]) => [id, { cls: id === active ? 'on' : '', current: id === active ? 'page' : null, go: () => this.go(id) }])), reviewCount: n((a) => a.health !== 'healthy'),
